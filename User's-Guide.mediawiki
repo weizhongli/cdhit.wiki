@@ -1,10 +1,10 @@
-## CD-HIT
+## CD-HIT ##
 
 CD-HIT clusters proteins into clusters that meet a user-defined similarity threshold, usually a sequence identity. Each cluster has one representative sequence. The input is a protein dataset in fasta format and the output are two files: a fasta file of representative sequences and a text file of list of clusters.
 
 Basic command:
-  `cd-hit -i nr -o nr100 -c 1.00 -n 5 -M 16000 –d 0 -T 8`
-  `cd-hit -i db -o db90 -c 0.9 -n 5 -M 16000 –d 0 -T 8` 
+  cd-hit -i nr -o nr100 -c 1.00 -n 5 -M 16000 –d 0 -T 8
+  cd-hit -i db -o db90 -c 0.9 -n 5 -M 16000 –d 0 -T 8
 
 where\\ 
 ''db'' is the filename of input, \\
