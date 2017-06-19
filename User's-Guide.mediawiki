@@ -1,4 +1,4 @@
-=== CD-HIT ===
+= CD-HIT =
 
 CD-HIT clusters proteins into clusters that meet a user-defined similarity threshold, usually a sequence identity. Each cluster has one representative sequence. The input is a protein dataset in fasta format and the output are two files: a fasta file of representative sequences and a text file of list of clusters.
 
@@ -138,7 +138,7 @@ a ">" starts a new cluster\\
 a "*" at the end means that this sequence is the representative of this cluster\\
 a "%" is the identity between this sequence and the representative
 
-==== CD-HIT-2D ====
+= CD-HIT-2D =
 
 CD-HIT-2D compares 2 protein datasets (db1, db2). It identifies the sequences in db2 that are similar to db1 at a certain threshold. The input are two protein datasets (db1, db2) in fasta format and the output are two files: a fasta file of proteins in db2 that are not similar to db1 and a text file that lists similar sequences between db1 & db2.
 
@@ -237,7 +237,7 @@ Options:
 
 </code>
 
-==== CD-HIT-EST ====
+= CD-HIT-EST =
 
 CD-HIT-EST clusters a nucleotide dataset into clusters that meet a
 user-defined similarity threshold, usually a sequence identity. The input is
@@ -351,7 +351,7 @@ Options:
 
 </code>
 
-==== CD-HIT-EST-2D ====
+= CD-HIT-EST-2D =
 
 CD-HIT-EST-2D compares 2 nucleotide datasets (db1, db2). It identifies the
 sequences in db2 that are similar to db1 at a certain threshold. The input are
@@ -457,7 +457,7 @@ Options:
 </code>
 
 
-==== CD-HIT-454 clustering ====
+= CD-HIT-454 clustering =
 
 We implemented a program called cd-hit-454 to identify duplicated 454 reads by reengineering cd-hit-est. Duplicates are either exactly identical or meet these criteria includes: (1) they start at the same position; (2) their lengths can be different, but shorter one must be fully aligned with the longer one (the seed); (3) they can only have 4% mismatches (insertion, deletion, and substitution); and (4) only 1 base is allowed per insertion or deletion. Here, (3) and (4) can be adjusted by users. We allow mismatches in order to tolerate sequencing errors. To find duplicates in Illumina reads, please use cd-hit-dup (see later sections)
 
@@ -503,7 +503,7 @@ Options:
    -bak	write backup cluster file (1 or 0, default 0)
 </code>
 
-==== Multi-threaded programs ====
+= Multi-threaded programs =
 
 Multi-threaded cd-hit programs were implemented with OpenMP. Option "-T
 n" will enable cd-hit to run in parallel in a single multi-core computer.
@@ -511,7 +511,7 @@ The default value of n is 1 (single thread). "-T 0" will use all the
 cores in that computer. We have run cd-hit on 4-core, 8-core to 16-core
 computers and have observed a great speedup.
 
-==== CD-HIT-PARA ====
+= CD-HIT-PARA =
 
 __** [CD-HIT-PARA is no longer supported, since the multi-threaded cd-hit become available.] **__
 
@@ -565,7 +565,7 @@ More options:
 --R restart file, used after a crash of run
 </code>
 
-==== CD-HIT-2D-PARA ====
+= CD-HIT-2D-PARA =
 __** [CD-HIT-2D-PARA is no longer supported, since the multi-threaded cd-hit become available.] **__
 
 CD-HIT-2D-PARA is a script that runs cd-hit-2d, cd-hit-est-2d in a parallel
@@ -599,7 +599,7 @@ where
 </code>
 
 
-==== Incremental clustering ====
+= Incremental clustering =
 
 It is easy to make incremental update with cd-hit /cd-hit-2d. For example:
   nr is the nr database of last month
@@ -618,7 +618,7 @@ This month, you can run incremental clustering
 This approach is much faster than running from scratch. It also preserves
 stable cluster structure. 
 
-==== Hierarchically clustering ====
+= Hierarchically clustering =
 
 With multiple-step, iterated runs of CD-HIT, you perform a clustering in a
 neighbor-joining method, which generates a hierarchical structure. The third step use psi-cd-hit, please see psi-cd-hit section for details. 
@@ -647,7 +647,7 @@ nr30.clstr only lists sequences from nr60, script clstr_rev.pl add the original 
 
 
 
-===== CD-HIT AuxTools =====
+== CD-HIT AuxTools ==
 
 CD-HIT AuxTools is a set of auxiliary programs that can be used to assist the analysis
 of the next generation sequencing data. It currently includes programs for removing
