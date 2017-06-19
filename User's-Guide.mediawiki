@@ -750,48 +750,46 @@ The last file (xxx2.clstr) contains the chimeric clusters.
 In this file, the description for each chimeric cluster contains cluster ids of its parent clusters
 from the clustering file xxx.clstr.
 
-Examples:  
-
 == Duplicate Detection ==
 Remove duplicates using default parameters:
-<code>
+<PRE>
 cd-hit-dup -i input.fa -o output
-</code>
+</PRE>
 By default, only reads that are identical are considered as duplicates.
 If "-m" is set to false, duplicates will be allowed to have different length,
 but the longer ones must have a prefix that is identical to the shorter ones.
 
-<code>
+<PRE>
 cd-hit-dup -i input.fa -o output -u 50
-</code>
+</PRE>
 This only compare the first 50 bases of all sequences, considering that in Illumina reads, sequence quality are better at the beginning of the reads.
 
 Remove duplicates with a few mismatches:
-<code>
+<PRE>
 cd-hit-dup -i input.fa -o output -e 2
 cd-hit-dup -i input.fa -o output -e 0.01
-</code>
+</PRE>
 The former will allow each duplicate read to have up to 2 mismatches when aligned to
 its representative; and the later will allow up to one percent mismatches.
 
 Remove duplicates from paired end reads:
-<code>
+<PRE>
 cd-hit-dup -i pair-end1.fa -i2 pair-end2.fa -o output -o2 output-R2
-</code>
+</PRE>
 Each read from "pair-end1.fa" and "pair-end2.fa" will be joint to form a single read to
 detect duplicates. If they all are of the same length, the full length of each ends will
 be used in forming the single read; otherwise, the default value of option "-u"
 will be used to determine how the single read is created.
 
-<code>
+<PRE>
 cd-hit-dup -i pair-end1.fa -i2 pair-end2.fa -o output -o2 output-R2 -u 50
-</code>
+</PRE>
 This only consider the first 50 bases from both R1 and R2 reads.
 
 Remove duplicates from paired end reads with control on how the paired end are jointed:
-<code>
+<PRE>
 cd-hit-dup -i pair-end1.fa -i2 pair-end2.fa -o output -o2 output-R2 -u 100
-</code>
+</PRE>
 With explicit "-u" options, any reads shorter than 100 will be padded with 'N's,
 and the longer ones will be cut down to 100 base long. 
 Then each pair of the 100 base long reads will be jointed to form a single 200 base long read.
@@ -819,36 +817,35 @@ similar to the other parent, with at most "p+p_bg" percent of mismatches in each
 And the crossover between the two parents must share at most "p_bg" mismatches with the 
 chimeric read.
 
-
 Chimeric filtering with default parameters:
-<code>
+<PRE>
 cd-hit-dup -i input.fa -o output -f true
-</code>
+</PRE>
 
 Chimeric filtering with specified similarity level:
-<code>
+<PRE>
 cd-hit-dup -i input.fa -o output -f true -p 1.5
-</code>
+</PRE>
 
 Chimeric filtering with specified abundance difference:
-<code>
+<PRE>
 cd-hit-dup -i input.fa -o output -f true -a 2
-</code>
+</PRE>
 which means each parent of a chimeric read must be a least as twice abundant as the chimeric read.
 
 Chimeric filtering will produce a cluster file named like "xxx2.clstr",
 in which each cluster entry is a chimeric read/cluster. For example,
-<code>
+<PRE>
 ......
 >Cluster 4 chimeric_parent1=2,chimeric_parent2=8
 0   256nt, >FV9NWLF01CRIR3_abundance_23... *
 >Cluster 5 chimeric_parent1=2,chimeric_parent2=0
 0   250nt, >FV9NWLF01B4TBX_abundance_21... *
 ......
-</code>
+</PRE>
 here "Cluster 5" contains a chimeric read "FV9NWLF01B4TBX", whose parents are identified
 by cluster numbers "2" and "0" from the associated "xxx.clstr" file,
-<code>
+<PRE>
 >Cluster 0
 0   252nt, >FV9NWLF01ANLX2_abundance_2239... *
 >Cluster 1
@@ -856,12 +853,11 @@ by cluster numbers "2" and "0" from the associated "xxx.clstr" file,
 >Cluster 2
 0   260nt, >FV9NWLF01AQOWA_abundance_1284... *
 ......
-</code>
+</PRE>
 So the parent reads of the chimeric read "FV9NWLF01B4TBX" are "FV9NWLF01AQOWA" and "FV9NWLF01ANLX2".
 
 
-==== cd-hit-lap ====
-
+== cd-hit-lap ==
 cd-hit-lap is program for extracting pairs of overlapping reads by clustering based on tail-head
 overlaps (with perfect matching). The basic clustering strategy is the same as that in standard 
 CD-HIT programs.
@@ -869,8 +865,8 @@ In this program, each read is clustered as either a "representative" or a "redun
 For each "redundant" read, it must have a prefix that is identical a suffix of its representative read.
 
 The options of this program can be obtained by running it it without any arguments:
-<code>
-[compute-0-0 cdhit-dup]$ ./cd-hit-lap
+<PRE>
+    cd-hit-lap -i input -o output
 Options:
     -i        Input file;
     -o        Output file;
@@ -879,7 +875,7 @@ Options:
     -d        Description length (default 0, truncate at the first whitespace character)
     -s        Random number seed for shuffling (default 0, no shuffling; shuffled before sorting by length);
     -stdout   Standard output type (default "log", other options "rep", "clstr");
-</code>
+</PRE>
 
 The two options "-m" and "-p" can be used to control the minimum overlap that is required to
 classify them as overlapping reads. Each pair of overlapping reads must have overlap length no less
@@ -926,8 +922,7 @@ Options:
 Only the pairs of reads that share at least a minimum overlapping length with mismatched no more
 than the maximum number of errors, are jointed to form a single read.
 
-===== PSI-CD-HIT clustering =====
-
+= PSI-CD-HIT clustering =
 The lowest threshold of CD-HIT is around 40%, in many applications, 
 we need a much lower threshold, like 25%. Also CD-HIT-EST can not handle very long
 sequences (e.g. genomes, scaffolds). 
@@ -937,22 +932,21 @@ sequences, through blastp, blastn and metablast. PSI-cd-hit is a Perl script,
 which runs similar incremental algorithm like CD-HIT, 
 but using BLAST to calculate similarities. Below are the procedures of PSI-CD-HIT:
 
-  - Sort sequences by decreasing length 
-  - First one is the first representative
-  - Using 1st one blast all remaining sequences, pick up its neighbors that meet the clustering threshold
-  - Repeat until done
+  # Sort sequences by decreasing length 
+  # First one is the first representative
+  # Using 1st one blast all remaining sequences, pick up its neighbors that meet the clustering threshold
+  # Repeat until done
 
-==== Installation ====
+== Installation ==
 please download either legacy BLAST or BLAST+ and install the executables in your $PATH. The programs 
 required by psi-cd-hit.pl are blastall, megablast, blastpgp and formatdb for legacy blast, and blastp, blastn, psiblast and makeblastdb for blast+.
 
-==== Usage ====
-
+== Usage ==
 Basic command:
   psi-cd-hit.pl -i nr60 -o nr30 -c 0.3
  
 More options:
-<code>
+<PRE>
   input/output:
     -i  in_dbname, required
     -o  out_dbname, required
@@ -1051,23 +1045,20 @@ e.g. your file may have followings
 
     -P path to executables
 
-</code>
-
-==== Examples ====
+</PRE>
 
 == Protein clustering ==
 First, we use cd-hit to cluster the input down to 60% identity
-<code>
+<PRE>
 cd-hit -i db    -o db_90 -c 0.9 -n 5 -g 1 -G 0 -aS 0.8  -d 0 -p 1 -T 16 -M 0 > db_90.log
 cd-hit -i db_90 -o db_60 -c 0.6 -n 4 -g 1 -G 0 -aS 0.8  -d 0 -p 1 -T 16 -M 0 > db_60.log
-</code>
+</PRE>
 
 Cluster on a single computer
-<code>
+<PRE>
   ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec local -core 16
   clstr_rev.pl db_90.clstr db_60.clstr > db90-60.clstr
   clstr_rev.pl db90-60.clstr db_30.clstr > db90-60-30.clstr
-</code>
 Here, 
   -ce 1e-6 and -c 0.3 means cutoff at either 30% identity or 1e-6 e.value
   -G 0 means global identity
@@ -1075,37 +1066,35 @@ Here,
   -g 1, slow but accurate mode, allowing sequences to be grouped to its most similar cluster
   -core 16, use 16 threads for blast search
   -clstr_rev.pl will combined all the cd-hit runs, see Hierarchically clustering
+</PRE>
 
 Cluster on a computer cluster (with qsub)
-<code>
+<PRE>
   ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec qsub -host 8 -core 8 -shf qsub_sh_template
   clstr_rev.pl db_90.clstr db_60.clstr > db90-60.clstr
   clstr_rev.pl db90-60.clstr db_30.clstr > db90-60-30.clstr  
-</code>
+</PRE>
 
 Restart:
-<code>
+<PRE>
   ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec local -core 16 -restart db_30.restart 
   ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec qsub -host 8 -core 8 -shf qsub_sh_template -restart db_30.restart
-</code>
+</PRE>
 In case of program crash, it restart from where it stops without re-running blast searches.
 
 
 == Clustering very long DNA sequences ==
-<code>
+<PRE>
   ./psi-cd-hit.pl -i db.fna -o db90.fna -c 0.9 -G 1 -g 1 -prog megablast -s "-F F -e 0.000001 -b 100000 -v 100000" -exec local -core 32
   ./psi-cd-hit.pl -i db.fna -o db90.fna -c 0.9 -G 1 -g 1 -prog blastn -circle 1 -exec local -core 32
-</code>
 Here,
   First example uses megablast
   Second example uses blastn
   -circle 1 means consider circular genome (see psi-cd-hit options above)
-  
+</PRE>
 
 = CD-HIT tools =
-
 == cd-hit-div, cd-hit-div.pl ==
-
 Both the executable binary program cd-hit-div and the perl script divide a FASTA file into pieces. The difference is that cd-hit-div sorts the sequences before dividing them while the perl script does not.
 
 Commands:
@@ -1147,14 +1136,12 @@ Commands:
   Clstr_sort_by.pl < input.clstr no > input_sort.clstr
 Where, "no" means by size of the cluster
 
-
 == clstr_sort_prot_by.pl ==
 This script sort sequences within clusters in .clstr file by length, name, etc.
 
 Commands:
   Clstr_sort_prot_by.pl input.clstr id > input_sort.clstr
 Where, "no" means by id of sequences
-
 
 == clstr_merge.pl ==
 It merges two or more .clstr files. The cluster orders need to be identical.
@@ -1163,7 +1150,6 @@ Commands:
   cd-hit-2d -i db1 -i2 db2 -o db2new -c 0.9 -n 5
   cd-hit-2d -i db1 -i2 db3 -o db3new -c 0.9 -n 5
   clstr_merge.pl db2new.clstr db3new.clstr > db23new.clstr
-
 
 == clstr_merge_noorder.pl ==
 It merges two or more .clstr files. The cluster orders do not have to be identical.
@@ -1189,7 +1175,6 @@ Commands:
   clstr_rev.pl nr90.clstr nr60.clstr > nr60_from90.clstr
   psi-cd-hit -i nr60 -o nr30 -c 0.3
   clstr_rev.pl nr60_from90.clstr nr30.clstr > nr30_from90.clstr 
-
 
 == make_multi_seq.pl ==
 This script reads the .clstr file, it generates a separate fasta file for each cluster over certain size and saves it in designated subdirectory. To run this script correctly, "-d 0" option should be used in the cd-hit run and it is better to use "-g 1" in the cd-hit run to get accurate clustering results. For example,
