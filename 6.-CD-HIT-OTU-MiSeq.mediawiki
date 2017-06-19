@@ -16,3 +16,4 @@ the 5’ ends of R1 and R2 reads. For example, the effective clustering read len
 for R1 and 150 bases for R2. The effective portions of PE reads are clustered together with 
 spliced PE sequences from the reference database to derive OTUs (Figure).
 
+[[https://github.com/weizhongli/cdhit/blob/master/doc/cd-hit-otu-miseq-Figure-1.png]]
