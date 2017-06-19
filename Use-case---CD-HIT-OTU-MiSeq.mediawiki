@@ -1,0 +1,18 @@
+= Introduction =
+This use case is developed for clustering 16S rDNA sequences sequenced with MiSeq
+platform into OTUs for microbiome studies.
+In recent years, Illumina MiSeq sequencers became dominant in 16S rDNA sequencing. The
+Paired End (PE) reads need to be assembled first. However many reads can not be accurately
+assembled because the poor quality at the 3’ ends of both PE reads in the overlapping region.
+This causes that many sequences are discarded in the analysis. CD-HIT-OTU-MiSeq has unique
+features to cluster MiSeq 16S sequences. 
+  # The package can clustering PE reads without joining them into contigs. 
+  # Users can choose a high quality portion of the PE reads for analysis (e.g. first 200 / 150 bases from forward / reverse reads), according to base quality profile.
+  # We implemented a tool that can splice out the target region (e.g. V3-V4) from a full-length 16S reference database into the PE sequences. CD-HIT-OTU-MiSeq can cluster the spliced PE reference database together with samples, so we can derive Operational Tax-onomic Units (OTUs) and annotate these OTUs concurrently.
+  # Chimeric sequences are effectively identified through de novo approache. 
+
+The most important unique feature of CD-HIT-OTU-MiSeq is to only use high quality region at 
+the 5’ ends of R1 and R2 reads. For example, the effective clustering read length can be 200 bases 
+for R1 and 150 bases for R2. The effective portions of PE reads are clustered together with 
+spliced PE sequences from the reference database to derive OTUs (Figure).
+
