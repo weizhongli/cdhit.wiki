@@ -1,8 +1,6 @@
-Welcome to the cdhit wiki!
+Welcome to the CD-HIT Wiki - [[http://cd-hit.org]]
 
-Do not use this wiki now - edit in progress
-
-[[http://cd-hit.org]]
+Do not use this wiki now - editing in progress
 
 Program developed by Weizhong Li's lab at UCSD [[http://weizhongli-lab.org]] and JCVI [[http://jcvi.org]], liwz@sdsc.edu.
 
