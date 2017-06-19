@@ -113,7 +113,7 @@ uS = U / S
 Output:
 
 The output .clstr file looks like
-<code>
+<PRE>
 >Cluster 0
 0 2799aa, >PF04998.6|RPOC2_CHLRE/275-3073... *
 >Cluster 1
@@ -127,10 +127,10 @@ The output .clstr file looks like
 1 2208aa, >PF06317.1|Q6IVU4_JUNIN/1-2208... *
 2 2207aa, >PF06317.1|Q6IVU0_MACHU/1-2207... at 73%
 3 2208aa, >PF06317.1|RRPO_TACV/1-2208... at 69%
-</code>
-where\\
-a ">" starts a new cluster\\
-a "*" at the end means that this sequence is the representative of this cluster\\
+</PRE>
+where  
+a ">" starts a new cluster  
+a "*" at the end means that this sequence is the representative of this cluster  
 a "%" is the identity between this sequence and the representative
 
 = CD-HIT-2D =
@@ -139,11 +139,11 @@ CD-HIT-2D compares 2 protein datasets (db1, db2). It identifies the sequences in
 
 Basic command:
   cd-hit-2d -i db1 -i2 db2 -o db2novel -c 0.9 -n 5 -d 0 -M 16000 -T 8
-where\\
-''db1'' & ''db2'' are inputs,\\
-''db2novel'' is output,\\
-''0.9'' means 90% identity, is the comparing threshold\\
-''5'' is the size of word
+  where 
+  db1 & db2 are inputs
+  db2novel is output
+  0.9 means 90% identity, is the comparing threshold
+  5 is the size of word
 
 Please note that by default, cd-hit only lists matches where sequences in db2 are
 not longer than sequences in db1. You may use options -S2 or -s2 to overwrite
@@ -153,15 +153,15 @@ this default. You can also swap db1 and db2:
   cd-hit-2d -i db2 -i2 db1 -o db1novel -c 0.9 -n 5 -d 0 -M 16000 -T 8 (swap db1 and db2)
 
 Choose of word size (same as cd-hit):
-<code>
+<PRE>
 -n 5 for thresholds 0.7 ~ 1.0
 -n 4 for thresholds 0.6 ~ 0.7
 -n 3 for thresholds 0.5 ~ 0.6
 -n 2 for thresholds 0.4 ~ 0.5 
-</code>
+</PRE>
 
 Options:
-<code>
+
    -i	input filename for db1 in fasta format, required
    -i2	input filename for db2 in fasta format, required
    -o	output filename, required
@@ -230,8 +230,6 @@ Options:
    -bak	write backup cluster file (1 or 0, default 0)
    -h	print this help
 
-</code>
-
 = CD-HIT-EST =
 
 CD-HIT-EST clusters a nucleotide dataset into clusters that meet a
@@ -247,17 +245,17 @@ Basic command:
   cd-hit-est -i R1.fa -j R2.fa -o R1.95.fa -op R2.95.fa -P 1 -c 0.95 -n 10 -d 0 -M 16000 - T 8   
 
 Choose of word size:
-<code>
+<PRE>
 -n 10, 11 for thresholds 0.95 ~ 1.0
 -n 8,9    for thresholds 0.90 ~ 0.95
 -n 7      for thresholds 0.88 ~ 0.9
 -n 6      for thresholds 0.85 ~ 0.88
 -n 5      for thresholds 0.80 ~ 0.85
 -n 4      for thresholds 0.75 ~ 0.8 
-</code>
+</PRE>
 
 Options:
-<code>
+
    -i	input filename in fasta format, required
    -j	input filename in fasta/fastq format for R2 reads if input are paired end (PE) files
  	 -i R1.fq -j R2.fq -o output_R1 -op output_R2 or
@@ -344,8 +342,6 @@ Options:
    -h	print this help
 
 
-</code>
-
 = CD-HIT-EST-2D =
 
 CD-HIT-EST-2D compares 2 nucleotide datasets (db1, db2). It identifies the
@@ -363,7 +359,7 @@ Basic command:
 Choose of word size and options are the same as CD-HIT-EST:
 
 Options:
-<code>
+
    -i	input filename for db1 in fasta format, required
    -i2	input filename for db2 in fasta format, required
    -j, -j2	input filename in fasta/fastq format for R2 reads if input are paired end (PE) files
@@ -449,8 +445,6 @@ Options:
    -bak	write backup cluster file (1 or 0, default 0)
    -h	print this help
 
-</code>
-
 
 = CD-HIT-454 clustering =
 
@@ -460,7 +454,7 @@ Basic command:
   cd-hit-454 -i 454_reads -o 454_reads_95 -c 0.95 -n 10 -d 0 -M 16000 - T 8  
 
 Options:
-<code>
+
    -i	input filename in fasta format, required
    -o	output filename, required
    -c	sequence identity threshold, default 0.98
@@ -496,7 +490,7 @@ Options:
    -gap	gap opening score, default -3
    -gap-ext	gap extension score, default -1
    -bak	write backup cluster file (1 or 0, default 0)
-</code>
+
 
 = Multi-threaded programs =
 
@@ -506,9 +500,8 @@ The default value of n is 1 (single thread). "-T 0" will use all the
 cores in that computer. We have run cd-hit on 4-core, 8-core to 16-core
 computers and have observed a great speedup.
 
-= CD-HIT-PARA =
-
-__** [CD-HIT-PARA is no longer supported, since the multi-threaded cd-hit become available.] **__
+== CD-HIT-PARA ==
+'''CD-HIT-PARA is no longer supported, since the multi-threaded cd-hit become available.'''
 
 CD-HIT-PARA is a script that runs cd-hit, cd-hit-est in a parallel mode. It
 splits the input database; runs cd-hit or cd-hit-est in parallel on a computer
@@ -528,23 +521,22 @@ will still run on a single computer.
 
 Implementation (see figure below)
 
-  - divide input db into many small dbs in decreasing length
-  - clusters the 1st db by cd-hit
-  - run cd-hit-2d for other dbs against 1st db
-  - repeat cd-hit and cd-hit-2d runs till done
-  - Combine the results
+  # divide input db into many small dbs in decreasing length
+  # clusters the 1st db by cd-hit
+  # run cd-hit-2d for other dbs against 1st db
+  # repeat cd-hit and cd-hit-2d runs till done
+  # Combine the results
 
 {{ :cd-hit-figure3.png }}
 
 Basic command:
   cd-hit-para.pl -i nr90 -o nr60 -c 0.6 -n 4 --B hosts --S 64
-  
-where\\
-''--B'' hosts is a file with available hostnames\\
-''--S'' 64 is the number to split input db into, this number should be several times the number of hosts 
+  where
+  --B hosts is a file with available hostnames
+  --S 64 is the number to split input db into, this number should be several times the number of hosts 
 
 More options:
-<code>
+
 --P program, "cd-hit" or "cd-hit-est", default "cd-hit"
 --B filename of list of hosts,
     requred unless -Q or -L option is supplied
@@ -558,10 +550,10 @@ More options:
     by default, the program use ssh mode to submit remote jobs
 --T type of queuing system, "PBS", "SGE" are supported, default PBS
 --R restart file, used after a crash of run
-</code>
 
-= CD-HIT-2D-PARA =
-__** [CD-HIT-2D-PARA is no longer supported, since the multi-threaded cd-hit become available.] **__
+
+== CD-HIT-2D-PARA ==
+'''CD-HIT-2D-PARA is no longer supported, since the multi-threaded cd-hit become available.'''
 
 CD-HIT-2D-PARA is a script that runs cd-hit-2d, cd-hit-est-2d in a parallel
 mode. It splits the input databases; runs cd-hit-2d or cd-hit-est-2d in
@@ -572,9 +564,7 @@ fasta file of representative sequences and a text file of list of clusters.
 
 Basic command:
   cd-hit-para.pl -i nr -i2 swissprot -o swissprot_vs_nr -c 0.6 -n 4 --Q 20 -T "SGE" --S 2 --S2 20
-  
-where  
-<code>
+
     --P  program, "cd-hit-2d" or "cd-hit-est-2d",
          default "cd-hit-2d"
     --B  filename of list of hosts,
@@ -591,8 +581,6 @@ where
     --T  type of queuing system, "PBS", "SGE" are supported, default PBS
     --R  restart file, used after a crash of run
      -h  print this help
-</code>
-
 
 = Incremental clustering =
 
@@ -642,22 +630,20 @@ nr30.clstr only lists sequences from nr60, script clstr_rev.pl add the original 
 
 
 
-== CD-HIT AuxTools ==
+= CD-HIT AuxTools =
 
 CD-HIT AuxTools is a set of auxiliary programs that can be used to assist the analysis
 of the next generation sequencing data. It currently includes programs for removing
 read duplicates, finding pairs of overlapping reads or joining pair-end reads etc.
 
-==== cd-hit-dup ====
-
-
+== cd-hit-dup ==
 cd-hit-dup is a simple tool for removing duplicates from sequencing reads,
 with optional step to detect and remove chimeric reads. When two files of paired end reads are used as inputs, each pair of reads will be concatenated into a single one. 
 A number of options are provided to tune how the duplicates are removed.
 Running the program without arguments should print out the list of available options,
 as the following:
 
-<code>
+<PRE>
 Usage:
 cd-hit-dup -i input.fa -o output.fa [other options] (for single reads FASTQ)
 cd-hit-dup -i input.fq -o output.fq [other options] (for single reads FASTA)
@@ -679,13 +665,12 @@ Options:
     -a        Abundance cutoff (default 1 without chimeric filtering, 2 with chimeric filtering);
     -b        Abundance ratio between a parent read and a chimeric read (default 1);
     -p        Dissimilarity control for chimeric filtering (default 1);
-</code>
+</PRE>
 
 === Option details ===
-<code>
+<PRE>
     -u        Length of prefix to be used in the analysis (default 0, for full/maximum length);
-</code>
-
+</PRE>
 For pair-end inputs, the program will take part (whole or prefix) of the first end 
 and part (whole or prefix) of the second read,
 and join them together to form a single read to do the analysis.
@@ -700,36 +685,36 @@ It also allows the program to use only the prefix up to the specified length of 
 to do the analysis. In case that a read is shorter than this length, no 'N' is appended to
 the read since it is not necessary.
 
-<code>
+<PRE>
     -m        Match length (true/false, default true);
-</code>
+</PRE>
 "-m" specifies whether the lengths of two reads should be exactly the same to be considered
 as duplicates.
 
-<code>
+<PRE>
     -e        Maximum number/percent of mismatches allowed;
-</code>
+</PRE>
 Maximum number/percent of mismatches can be specified to control the similarity between two reads
 for duplicate and chimeric detection. For duplicate detection, any two reads with number of mismatches
 no greater than the specified value are considered to be duplicates. For chimeric detection,
 this option control how similar a read should be to either of its parents.
 
-<code>
+<PRE>
     -f        Filter out chimeric clusters (true/false, default false);
-</code>
+</PRE>
 This option specifies whether or not to carry out an additional step to filter out chimeric clusters.
 
-<code>
+<PRE>
     -s        Minimum length of common sequence shared between a chimeric read
               and each of its parents (default 30, minimum 20);
-</code>
+</PRE>
 A read or cluster representative is considered as a potential chimeric only if it shares
 at least the number of bases specified by this option with either of its parents.
 This option is effective only if the option is set to true for filtering chimeric clusters.
 
-<code>
+<PRE>
     -a        Abundance cutoff (default 1 without chimeric filtering, 2 with chimeric filtering);
-</code>
+</PRE>
 Each read is associated with an abundance number, which is the number of duplicates for the read.
 cd-hit-dup always assumes the input contains duplicates and perform the duplicate detection step.
 If no duplicate is found, the input is assumed to have duplicates remove in advance, and then,
@@ -739,24 +724,24 @@ it interprets the number following "_abundance_" as the abundance number.
 The abundance cutoff is mainly used for chimeric filtering to skip chimeric checking on reads with
 abundance below this cutoff.
 
-<code>
+<PRE>
     -b        Abundance ratio between a parent read and a chimeric read (default 1);
-</code>
+</PRE>
 This option specifies the abundance ratio between a parent read and a chimeric read. 
 So for a read to be chimeric, either of its parents must have abundance at least as high as
 the ratio times the abundance of the chimeric read.
 
 
-<code>
+<PRE>
     -p        Dissimilarity control for chimeric filtering (default 1);
-</code>
+</PRE>
 Internally dissimilarity is measured by percent of mismatches with ungapped alignments.
 By default the percentage cutoff is set to 0.01 (one percent).
 This option specifies a multiplier to this percentage cutoff.
 A higher value will increase the dissimilarity thresholds in chimeric filtering.
 
 
-=== Output files ===
+Output files
 
 cd-hit-dup will output three or four files. Two of them are the same as the output files of CD-HIT:
 one (named exactly the same as the file name specified by the "-o" option) is the cluster (or duplicate) representatives, the other is the clustering file (xxx.clstr) relating each duplicate
@@ -765,7 +750,7 @@ The last file (xxx2.clstr) contains the chimeric clusters.
 In this file, the description for each chimeric cluster contains cluster ids of its parent clusters
 from the clustering file xxx.clstr.
 
-=== Examples ===
+Examples:  
 
 == Duplicate Detection ==
 Remove duplicates using default parameters:
@@ -1117,9 +1102,9 @@ Here,
   -circle 1 means consider circular genome (see psi-cd-hit options above)
   
 
-===== CD-HIT tools =====
+= CD-HIT tools =
 
-==== cd-hit-div, cd-hit-div.pl ====
+== cd-hit-div, cd-hit-div.pl ==
 
 Both the executable binary program cd-hit-div and the perl script divide a FASTA file into pieces. The difference is that cd-hit-div sorts the sequences before dividing them while the perl script does not.
 
@@ -1128,8 +1113,7 @@ Commands:
   cd-hit-div.pl input output n
 
 where "n" is the number of output files. The output files will be named as output-0, output-1 etc.
-==== plot_len.pl ====
-
+== plot_len.pl ==
 This is a script to print out distributions of clusters & sequences.  
 
 Commands:
@@ -1143,7 +1127,7 @@ where
 
 It will print distribution of clusters and sequences :
 
-<code>
+<PRE>
 Size    # seq   #clstr  10-59   60-149  150-499 500-1999 2000-up
 1       266312  266312  36066   103737  103285  22727   497
 2-4     208667  81131   1229    14680   44607   20006   609
@@ -1154,10 +1138,9 @@ Size    # seq   #clstr  10-59   60-149  150-499 500-1999 2000-up
 100-499 154209  896     0       3       124     597     172
 500-up  43193   40      0       0       1       14      25
 Total   1268096 391833  37449   121327  167689  62284   3084
-</code>
+</PRE>
 
-==== clstr_sort_by.pl ====
-
+== clstr_sort_by.pl ==
 This script sort clusters in .clstr file by length, size
 
 Commands:
@@ -1165,8 +1148,7 @@ Commands:
 Where, "no" means by size of the cluster
 
 
-==== clstr_sort_prot_by.pl ====
-
+== clstr_sort_prot_by.pl ==
 This script sort sequences within clusters in .clstr file by length, name, etc.
 
 Commands:
@@ -1174,8 +1156,7 @@ Commands:
 Where, "no" means by id of sequences
 
 
-==== clstr_merge.pl ====
-
+== clstr_merge.pl ==
 It merges two or more .clstr files. The cluster orders need to be identical.
 
 Commands:
@@ -1184,8 +1165,7 @@ Commands:
   clstr_merge.pl db2new.clstr db3new.clstr > db23new.clstr
 
 
-==== clstr_merge_noorder.pl ====
-
+== clstr_merge_noorder.pl ==
 It merges two or more .clstr files. The cluster orders do not have to be identical.
 
 Commands:
@@ -1193,16 +1173,14 @@ Commands:
   cd-hit-2d -i db1 -i2 db3 -o db3new -c 0.9 -n 5
   clstr_merge_noorder.pl db2new.clstr db3new.clstr > db23new.clstr
 
-==== clstr_ renumber.pl ====
-
+== clstr_ renumber.pl ==
 It renumbers clusters and sequences within clusters in .clstr file after merge
 or other operations 
 
 Commands:
   Clstr_renumber.pl input.clstr > input_ren.clstr
 
-==== clstr_rev.pl ====
-
+== clstr_rev.pl ==
 It combines a .clstr file with its parent .clstr file 
 
 Commands:
@@ -1213,8 +1191,7 @@ Commands:
   clstr_rev.pl nr60_from90.clstr nr30.clstr > nr30_from90.clstr 
 
 
-==== make_multi_seq.pl ====
-
+== make_multi_seq.pl ==
 This script reads the .clstr file, it generates a separate fasta file for each cluster over certain size and saves it in designated subdirectory. To run this script correctly, "-d 0" option should be used in the cd-hit run and it is better to use "-g 1" in the cd-hit run to get accurate clustering results. For example,
 
 Commands:
@@ -1222,8 +1199,8 @@ Commands:
   make_multi_seq.pl seq_db dbout.clstr multi-seq 20
 
 will generate fasta files in "multi-seq" directory for clusters with more than 20 member sequences. Files will be named as "clusterN" where "N" is serial number of a cluster.
-==== clstr2xml.pl ====
 
+== clstr2xml.pl ==
 This script converts a cluster file or combines multiple cluster files from a hierarchical cd-hit run to xml format. The output is sorted by sequence length (default) or cluster size. The input cluster files must be in the order of being generated, that is, the cluster file with higher identity cutoff comes first.
 
 Command:
