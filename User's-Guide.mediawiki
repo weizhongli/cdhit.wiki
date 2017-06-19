@@ -1,5 +1,4 @@
 = CD-HIT =
-
 CD-HIT clusters proteins into clusters that meet a user-defined similarity threshold, usually a sequence identity. Each cluster has one representative sequence. The input is a protein dataset in fasta format and the output are two files: a fasta file of representative sequences and a text file of list of clusters.
 
 Basic command:
@@ -95,8 +94,7 @@ Alignment coverage control:
 
 See the figure below, the -aL, -AL, -aS and -AS options can be used to specify the alignment coverage on both the representative sequence and other sequences. -s and -S can control the length difference between the representative sequence and other sequences.
 
-{{ :cd-hit-figure2.png }}
-
+[[https://github.com/weizhongli/cdhit/blob/master/doc/Figure2.png]]
 
 <PRE>
 aL = R<sub>a</sub> / R
