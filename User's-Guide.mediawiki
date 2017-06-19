@@ -23,7 +23,7 @@ Choose of word size:
 </PRE>
 
 Complete options:
-<B>The most updated options are available from the command line version of the programs. Running the programs without any argument will print out the detailed options.</B>
+'''The most updated options are available from the command line version of the programs. Running the programs without any argument will print out the detailed options.'''
 
    -i	input filename in fasta format, required
    -o	output filename, required
@@ -108,8 +108,6 @@ uL = U / R
 uS = U / S
 </PRE>
 
-Output:
-
 The output .clstr file looks like
 <PRE>
 >Cluster 0
@@ -125,14 +123,14 @@ The output .clstr file looks like
 1 2208aa, >PF06317.1|Q6IVU4_JUNIN/1-2208... *
 2 2207aa, >PF06317.1|Q6IVU0_MACHU/1-2207... at 73%
 3 2208aa, >PF06317.1|RRPO_TACV/1-2208... at 69%
-</PRE>
+
 where  
 a ">" starts a new cluster  
 a "*" at the end means that this sequence is the representative of this cluster  
 a "%" is the identity between this sequence and the representative
+</PRE>
 
 = CD-HIT-2D =
-
 CD-HIT-2D compares 2 protein datasets (db1, db2). It identifies the sequences in db2 that are similar to db1 at a certain threshold. The input are two protein datasets (db1, db2) in fasta format and the output are two files: a fasta file of proteins in db2 that are not similar to db1 and a text file that lists similar sequences between db1 & db2.
 
 Basic command:
@@ -229,7 +227,6 @@ Options:
    -h	print this help
 
 = CD-HIT-EST =
-
 CD-HIT-EST clusters a nucleotide dataset into clusters that meet a
 user-defined similarity threshold, usually a sequence identity. The input is
 a DNA/RNA dataset in fasta format and the output are two files: a fasta file
@@ -341,7 +338,6 @@ Options:
 
 
 = CD-HIT-EST-2D =
-
 CD-HIT-EST-2D compares 2 nucleotide datasets (db1, db2). It identifies the
 sequences in db2 that are similar to db1 at a certain threshold. The input are
 two DNA/RNA datasets (db1, db2) in fasta format and the output are two files:
@@ -445,7 +441,6 @@ Options:
 
 
 = CD-HIT-454 clustering =
-
 We implemented a program called cd-hit-454 to identify duplicated 454 reads by reengineering cd-hit-est. Duplicates are either exactly identical or meet these criteria includes: (1) they start at the same position; (2) their lengths can be different, but shorter one must be fully aligned with the longer one (the seed); (3) they can only have 4% mismatches (insertion, deletion, and substitution); and (4) only 1 base is allowed per insertion or deletion. Here, (3) and (4) can be adjusted by users. We allow mismatches in order to tolerate sequencing errors. To find duplicates in Illumina reads, please use cd-hit-dup (see later sections)
 
 Basic command:
@@ -491,14 +486,13 @@ Options:
 
 
 = Multi-threaded programs =
-
 Multi-threaded cd-hit programs were implemented with OpenMP. Option "-T
 n" will enable cd-hit to run in parallel in a single multi-core computer.
 The default value of n is 1 (single thread). "-T 0" will use all the
 cores in that computer. We have run cd-hit on 4-core, 8-core to 16-core
 computers and have observed a great speedup.
 
-== CD-HIT-PARA ==
+= CD-HIT-PARA =
 '''CD-HIT-PARA is no longer supported, since the multi-threaded cd-hit become available.'''
 
 CD-HIT-PARA is a script that runs cd-hit, cd-hit-est in a parallel mode. It
@@ -525,7 +519,7 @@ Implementation (see figure below)
   # repeat cd-hit and cd-hit-2d runs till done
   # Combine the results
 
-{{ :cd-hit-figure3.png }}
+[[https://github.com/weizhongli/cdhit/blob/master/doc/Figure3.png]]
 
 Basic command:
   cd-hit-para.pl -i nr90 -o nr60 -c 0.6 -n 4 --B hosts --S 64
@@ -534,7 +528,7 @@ Basic command:
   --S 64 is the number to split input db into, this number should be several times the number of hosts 
 
 More options:
-
+<PRE>
 --P program, "cd-hit" or "cd-hit-est", default "cd-hit"
 --B filename of list of hosts,
     requred unless -Q or -L option is supplied
@@ -548,9 +542,9 @@ More options:
     by default, the program use ssh mode to submit remote jobs
 --T type of queuing system, "PBS", "SGE" are supported, default PBS
 --R restart file, used after a crash of run
+</PRE>
 
-
-== CD-HIT-2D-PARA ==
+= CD-HIT-2D-PARA =
 '''CD-HIT-2D-PARA is no longer supported, since the multi-threaded cd-hit become available.'''
 
 CD-HIT-2D-PARA is a script that runs cd-hit-2d, cd-hit-est-2d in a parallel
@@ -581,7 +575,6 @@ Basic command:
      -h  print this help
 
 = Incremental clustering =
-
 It is easy to make incremental update with cd-hit /cd-hit-2d. For example:
   nr is the nr database of last month
   month is the new sequences of nr of this month
@@ -600,7 +593,6 @@ This approach is much faster than running from scratch. It also preserves
 stable cluster structure. 
 
 = Hierarchically clustering =
-
 With multiple-step, iterated runs of CD-HIT, you perform a clustering in a
 neighbor-joining method, which generates a hierarchical structure. The third step use psi-cd-hit, please see psi-cd-hit section for details. 
 
@@ -608,28 +600,28 @@ This way is faster than one-step clustering. It can also be more accurate.
 
 There is a problem with one-step clustering. Two very similar sequences A and B may be clustered into different clusters. For example, let the clustering threshold to be 60%, IAB (identity of AB) = 95%, IAC ≥ 60%, but IBC < 60%. If C was first selected a cluster representative, then A will be in cluster “C”, but “B” will not, resulting near identical AB to be in different clusters. Hierarchically clustering will reduce this problem.
     
-{{ :cd-hit-figure4.png }}
+[[https://github.com/weizhongli/cdhit/blob/master/doc/Figure4.png]]
 
 Commands:
+<PRE>
   cd-hit -i nr -o nr80 -c 0.8 -n 5 -d 0 -M 16000 -T 16
-this generate nr80 and nr80.clstr
+    this generate nr80 and nr80.clstr
 
   cd-hit -i nr80 -o nr60 -c 0.6 -n 4 -d 0 -M 16000 -T 16
-this use nr80 to generate nr60 and nr60.clstr
+    this use nr80 to generate nr60 and nr60.clstr
   
   psi-cd-hit.pl -i nr60 -o nr30 -c 0.3
-this use nr60 to generate nr30 and nr30.clstr  
+    this use nr60 to generate nr30 and nr30.clstr  
   
   clstr_rev.pl nr80.clstr nr60.clstr > nr80-60.clstr
-nr60.clstr only lists sequences from nr80, script clstr_rev.pl add the original sequences from nr but not in nr80 into the output file nr80-60.clstr
+    nr60.clstr only lists sequences from nr80, script clstr_rev.pl add the original sequences from nr but not in nr80 into the output file nr80-60.clstr
   
   clstr_rev.pl nr80-60.clstr nr30.clstr > nr80-60-30.clstr
-nr30.clstr only lists sequences from nr60, script clstr_rev.pl add the original sequences into file nr80-60-30.clstr
-
+    nr30.clstr only lists sequences from nr60, script clstr_rev.pl add the original sequences into file nr80-60-30.clstr
+</PRE>
 
 
 = CD-HIT AuxTools =
-
 CD-HIT AuxTools is a set of auxiliary programs that can be used to assist the analysis
 of the next generation sequencing data. It currently includes programs for removing
 read duplicates, finding pairs of overlapping reads or joining pair-end reads etc.
@@ -665,7 +657,7 @@ Options:
     -p        Dissimilarity control for chimeric filtering (default 1);
 </PRE>
 
-=== Option details ===
+Option details 
 <PRE>
     -u        Length of prefix to be used in the analysis (default 0, for full/maximum length);
 </PRE>
@@ -729,7 +721,6 @@ This option specifies the abundance ratio between a parent read and a chimeric r
 So for a read to be chimeric, either of its parents must have abundance at least as high as
 the ratio times the abundance of the chimeric read.
 
-
 <PRE>
     -p        Dissimilarity control for chimeric filtering (default 1);
 </PRE>
@@ -740,7 +731,6 @@ A higher value will increase the dissimilarity thresholds in chimeric filtering.
 
 
 Output files
-
 cd-hit-dup will output three or four files. Two of them are the same as the output files of CD-HIT:
 one (named exactly the same as the file name specified by the "-o" option) is the cluster (or duplicate) representatives, the other is the clustering file (xxx.clstr) relating each duplicate
 to its representative. For paired end reads, another file by the "-o2" option is the cluster representatives for R2 reads. 
@@ -748,7 +738,7 @@ The last file (xxx2.clstr) contains the chimeric clusters.
 In this file, the description for each chimeric cluster contains cluster ids of its parent clusters
 from the clustering file xxx.clstr.
 
-== Duplicate Detection ==
+'''Duplicate Detection'''  
 Remove duplicates using default parameters:
 <PRE>
 cd-hit-dup -i input.fa -o output
@@ -793,8 +783,7 @@ and the longer ones will be cut down to 100 base long.
 Then each pair of the 100 base long reads will be jointed to form a single 200 base long read.
 
 
-== Chimeric Filtering ==
-
+'''Chimeric Filtering'''   
 cd-hit-dup offers a very efficient way to detect chimeric reads. The basic idea is to find two parent
 reads whose cross-over is sufficient similar to the chimeric read, while each single parent is 
 sufficiently dissimilar to it. 
@@ -854,7 +843,6 @@ by cluster numbers "2" and "0" from the associated "xxx.clstr" file,
 </PRE>
 So the parent reads of the chimeric read "FV9NWLF01B4TBX" are "FV9NWLF01AQOWA" and "FV9NWLF01ANLX2".
 
-
 == cd-hit-lap ==
 cd-hit-lap is program for extracting pairs of overlapping reads by clustering based on tail-head
 overlaps (with perfect matching). The basic clustering strategy is the same as that in standard 
@@ -891,32 +879,30 @@ to be writen to the stdout.
 
 The output format of this program is the same as the standard CD-HIT. In the .clstr file, the alignment
 positions indicate how the reads are overlapped. For example,
-<code>
+<PRE>
 >Cluster 0
 0   75nt, >1_lane2_624... *
 1   75nt, >1_lane2_7169... at 1:65:11:75/+/100.00%
 2   75nt, >1_lane2_36713... at 69:1:1:69/-/100.00%
 3   75nt, >1_lane2_141482... at 1:56:20:75/+/100.00%
-</code>
+</PRE>
 The cluster member #0 in cluster #0 is the representative of the cluster, and it overlaps with each
 of the other members in the cluster. For cluster member #1, "1:65:11:75/+" tells that
 the first 65 bases of member #1 overlaps with the last 65 bases of member #0;
 "69:1:1:69/-" indicates that the last 69 bases of member #2 overlaps with 
 the first 69 bases of member #0.
 
-
-==== read-linker ====
-
+== read-linker ==
 read-linker is a very simple program to concatenate pair-end reads into single ones. It support the following options:
-<code>
-[compute-0-0 cdhit-dup]$ ./read-linker 
+<PRE>
+read-linker -1 R1 -2 R2 -o output
 Options:
     -1 file       Input file, first end;
     -2 file       Input file, second end;
     -o file       Output file;
     -l number     Minimum overlapping length (default 10);
     -e number     Maximum number of errors (mismatches, default 1);
-</code>
+</PRE>
 Only the pairs of reads that share at least a minimum overlapping length with mismatched no more
 than the maximum number of errors, are jointed to form a single read.
 
@@ -1042,7 +1028,6 @@ e.g. your file may have followings
     -k (1/0) keep blast raw output file, default 0
 
     -P path to executables
-
 </PRE>
 
 == Protein clustering ==
