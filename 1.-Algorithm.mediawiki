@@ -19,36 +19,39 @@ CD-HIT is a greedy incremental clustering approach. The basic CD-HIT algorithm s
 
 Based on this greedy method, we established several integrated heuristics that make CD-HIT very efficient.
 
-**Index table**: Most sequence alignment tools use short words or k-mer (k is the length) to speed up computation. For example, BLASTN uses 11-mer and BLASTP uses 3-mer by default. An index table, as opposite to a hash table used in most fast alignment methods, uses a unique index for every unique k-mer, therefore an index table is much faster than a hash table. In CD-HIT, we use k=2~5 for proteins and k=8~12 for DNAs, because the all the k-mers can be indexed in computer memory. 
+=== Index table === 
+Most sequence alignment tools use short words or k-mer (k is the length) to speed up computation. For example, BLASTN uses 11-mer and BLASTP uses 3-mer by default. An index table, as opposite to a hash table used in most fast alignment methods, uses a unique index for every unique k-mer, therefore an index table is much faster than a hash table. In CD-HIT, we use k=2~5 for proteins and k=8~12 for DNAs, because the all the k-mers can be indexed in computer memory. 
 
-**Short word filter**: Two sequences of a certain identity must share at least a specific number of identical k-mers. It is possible to tell that the identity between two sequences is below a cutoff by counting common k-mers. The filter checks the common k-mers and rejects unnecessary alignments.
+=== Short word filter ===
+Two sequences of a certain identity must share at least a specific number of identical k-mers. It is possible to tell that the identity between two sequences is below a cutoff by counting common k-mers. The filter checks the common k-mers and rejects unnecessary alignments.
 
-**Short word statistics**: It is the key for the high efficiency of a short word filter (Li, et al., 2002). Through statistical analysis of real alignments, we identified the distribution of common k-mer at different sequence lengths and identities, and applied the results to short word filter.
+=== Short word statistics ===
+It is the key for the high efficiency of a short word filter (Li, et al., 2002). Through statistical analysis of real alignments, we identified the distribution of common k-mer at different sequence lengths and identities, and applied the results to short word filter.
 
-**Banded alignment**: The short word filter not only filters out unnecessary alignment, when alignment is needed, it also identifies a narrow band for banded dynamic programming alignment, which is much faster than regular dynamic programming.
+=== Banded alignment === 
+The short word filter not only filters out unnecessary alignment, when alignment is needed, it also identifies a narrow band for banded dynamic programming alignment, which is much faster than regular dynamic programming.
 
-**Reduced alphabet (to be implemented)**: This is for protein clustering. In reduced alphabet, a group of exchangeable residues are reduced to a single residue (I/V/L==>I, S/T==>S, D/E==>D, K/R==>K, F/Y==>F), and then conservative mutations would appear as identities in sequence alignments. It improves the short word filter for clustering at low sequence identity below 50%.
+=== Reduced alphabet (to be implemented) ===
+This is for protein clustering. In reduced alphabet, a group of exchangeable residues are reduced to a single residue (I/V/L==>I, S/T==>S, D/E==>D, K/R==>K, F/Y==>F), and then conservative mutations would appear as identities in sequence alignments. It improves the short word filter for clustering at low sequence identity below 50%.
 
-**Gapped word (to be implemented)**: Short word filter using gapped word allows mismatch within a word such as “ACE” vs “AME”, “ACFE” vs “AMYE”, and “AACTT” vs “AAGTT”, which can be written as “101”, “1001” and “11011”. At low identity cutoff, a gapped word is more efficient than an ungapped word for filtering.
-
-
+=== Gapped word (to be implemented) ===
+Short word filter using gapped word allows mismatch within a word such as “ACE” vs “AME”, “ACFE” vs “AMYE”, and “AACTT” vs “AAGTT”, which can be written as “101”, “1001” and “11011”. At low identity cutoff, a gapped word is more efficient than an ungapped word for filtering.
 
 == Algorithm limitations ==
-
 A limitation of short word filter is that it can not be used below certain clustering thresholds. 
 For proteins:
-  * word size 5 is for thresholds 0.7 ~ 1.0
-  * word size 4 is for thresholds 0.6 ~ 0.7
-  * word size 3 is for thresholds 0.5 ~ 0.6
-  * word size 2 is for thresholds 0.4 ~ 0.5 (also see psi-cd-hit)
+  word size 5 is for thresholds 0.7 ~ 1.0
+  word size 4 is for thresholds 0.6 ~ 0.7
+  word size 3 is for thresholds 0.5 ~ 0.6
+  word size 2 is for thresholds 0.4 ~ 0.5 (also see psi-cd-hit)
 
 For DNAs:
-  * Word size 10-11 is for thresholds 0.95 ~ 1.0
-  * Word size 8,9 is for thresholds 0.90 ~ 0.95
-  * Word size 7 is for thresholds 0.88 ~ 0.9
-  * Word size 6 is for thresholds 0.85 ~ 0.88
-  * Word size 5 is for thresholds 0.80 ~ 0.85
-  * Word size 4 is for thresholds 0.75 ~ 0.8
+  Word size 10-11 is for thresholds 0.95 ~ 1.0
+  Word size 8,9 is for thresholds 0.90 ~ 0.95
+  Word size 7 is for thresholds 0.88 ~ 0.9
+  Word size 6 is for thresholds 0.85 ~ 0.88
+  Word size 5 is for thresholds 0.80 ~ 0.85
+  Word size 4 is for thresholds 0.75 ~ 0.8
 
 Because of the algorithm, cd-hit may not be used for clustering proteins at <40% identity. Cd-hit-est cannot cluster very long sequences either (e.g. genome sized sequences). In such cases, please use PSI-CD-HIT, which will be introduced in following sections.
 
