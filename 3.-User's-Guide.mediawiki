@@ -812,9 +812,7 @@ In this program, each read is clustered as either a "representative" or a "redun
 For each "redundant" read, it must have a prefix that is identical a suffix of its representative read.
 
 The options of this program can be obtained by running it it without any arguments:
-<PRE>
     cd-hit-lap -i input -o output
-Options:
     -i        Input file;
     -o        Output file;
     -m        Minimum length of overlapping part (default 20);
@@ -822,7 +820,6 @@ Options:
     -d        Description length (default 0, truncate at the first whitespace character)
     -s        Random number seed for shuffling (default 0, no shuffling; shuffled before sorting by length);
     -stdout   Standard output type (default "log", other options "rep", "clstr");
-</PRE>
 
 The two options "-m" and "-p" can be used to control the minimum overlap that is required to
 classify them as overlapping reads. Each pair of overlapping reads must have overlap length no less
@@ -855,15 +852,14 @@ the first 69 bases of member #0.
 
 == read-linker ==
 read-linker is a very simple program to concatenate pair-end reads into single ones. It support the following options:
-<PRE>
-read-linker -1 R1 -2 R2 -o output
-Options:
+
+  read-linker -1 R1 -2 R2 -o output
     -1 file       Input file, first end;
     -2 file       Input file, second end;
     -o file       Output file;
     -l number     Minimum overlapping length (default 10);
     -e number     Maximum number of errors (mismatches, default 1);
-</PRE>
+
 Only the pairs of reads that share at least a minimum overlapping length with mismatched no more
 than the maximum number of errors, are jointed to form a single read.
 
@@ -877,10 +873,10 @@ sequences, through blastp, blastn and metablast. PSI-cd-hit is a Perl script,
 which runs similar incremental algorithm like CD-HIT, 
 but using BLAST to calculate similarities. Below are the procedures of PSI-CD-HIT:
 
-  # Sort sequences by decreasing length 
-  # First one is the first representative
-  # Using 1st one blast all remaining sequences, pick up its neighbors that meet the clustering threshold
-  # Repeat until done
+# Sort sequences by decreasing length 
+# First one is the first representative
+# Using 1st one blast all remaining sequences, pick up its neighbors that meet the clustering threshold
+# Repeat until done
 
 == Installation ==
 please download either legacy BLAST or BLAST+ and install the executables in your $PATH. The programs 
