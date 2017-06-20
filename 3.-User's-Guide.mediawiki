@@ -889,7 +889,6 @@ Basic command:
     -i  in_dbname, required
     -o  out_dbname, required
     -l  length_of_throw_away_sequences, default 10
-
   thresholds:
     -c  clustering threshold (sequence identity), default 0.3
     -ce clustering threshold (blast expect), default -1, 
@@ -908,7 +907,6 @@ Basic command:
         seq2    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx          Short sequence
                    <<  length 1    >>        <<   len 2 >>               i.e. redundant
                 <<<<<<<<<<<< length of short sequence >>>>>>>>>>>>>>          sequence
-
                           total identical letters from all co-linear and non-overlapping HSPs
         Glogal identity = -------------------------------------------------------------------
                                         length of short sequence
@@ -951,7 +949,6 @@ Basic command:
            "-F F -e 0.000001 -b 100000 -v 100000"
      -bs (1/0) default 1
         pipe blast results from into parser instead of save in hard drive (save time)
-
    compute:
      -exec (qsub, local) default local
           this program writes a shell script to run blast, this script is
@@ -962,11 +959,10 @@ Basic command:
      -shf a filename for add local settings into the job shell script
           for example, when you run PBS jobs, you can add quene name etc in this
           file and this script will add them into the job shell script
-e.g. your file may have followings 
-#PBS -v PATH
-#PBS -l walltime=8:00:00
-#PBS -q jobqueue
-
+          e.g. your file may have followings 
+          \#PBS -v PATH
+          \#PBS -l walltime=8:00:00
+          \#PBS -q jobqueue
   job:
     -rs steps of save restart file and clustering output, default 5000
         everytime after process 5000 sequences, program write a 
@@ -980,7 +976,6 @@ e.g. your file may have followings
     -J  job, job_file, exe specific jobs like parse blast outonly
         DON'T use it, it is only used by this program itself
     -k (1/0) keep blast raw output file, default 0
-
     -P path to executables
 
 
