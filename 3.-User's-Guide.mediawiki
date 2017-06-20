@@ -22,7 +22,7 @@ Choose of word size:
 -n 2 for thresholds 0.4 ~ 0.5
 </PRE>
 
-Complete options:
+Complete options:  <BR>
 '''The most updated options are available from the command line version of the programs. Running the programs without any argument will print out the detailed options.'''
 
    -i	input filename in fasta format, required
@@ -90,8 +90,7 @@ Complete options:
    -bak	write backup cluster file (1 or 0, default 0)
    -h	print this help
 
-Alignment coverage control:
-
+Alignment coverage control:  <BR>
 See the figure below, the -aL, -AL, -aS and -AS options can be used to specify the alignment coverage on both the representative sequence and other sequences. -s and -S can control the length difference between the representative sequence and other sequences.
 
 [[https://github.com/weizhongli/cdhit/blob/master/doc/Figure2.png]]
@@ -513,22 +512,19 @@ will still run on a single computer.
 
 Implementation (see figure below)
 
-  # divide input db into many small dbs in decreasing length
-  # clusters the 1st db by cd-hit
-  # run cd-hit-2d for other dbs against 1st db
-  # repeat cd-hit and cd-hit-2d runs till done
-  # Combine the results
+* divide input db into many small dbs in decreasing length
+* clusters the 1st db by cd-hit
+* run cd-hit-2d for other dbs against 1st db
+* repeat cd-hit and cd-hit-2d runs till done
+* Combine the results
 
 [[https://github.com/weizhongli/cdhit/blob/master/doc/Figure3.png]]
 
-Basic command:
-  cd-hit-para.pl -i nr90 -o nr60 -c 0.6 -n 4 --B hosts --S 64
-  where
-  --B hosts is a file with available hostnames
-  --S 64 is the number to split input db into, this number should be several times the number of hosts 
-
-More options:
+Basic command and options:
 <PRE>
+cd-hit-para.pl -i nr90 -o nr60 -c 0.6 -n 4 --B hosts --S 64
+--B hosts is a file with available hostnames
+--S 64 is the number to split input db into, this number should be several times the number of hosts 
 --P program, "cd-hit" or "cd-hit-est", default "cd-hit"
 --B filename of list of hosts,
     requred unless -Q or -L option is supplied
@@ -555,8 +551,8 @@ protein or DNA/RAN dataset in fasta format and the output are two files: a
 fasta file of representative sequences and a text file of list of clusters. 
 
 Basic command:
+<PRE>
   cd-hit-para.pl -i nr -i2 swissprot -o swissprot_vs_nr -c 0.6 -n 4 --Q 20 -T "SGE" --S 2 --S2 20
-
     --P  program, "cd-hit-2d" or "cd-hit-est-2d",
          default "cd-hit-2d"
     --B  filename of list of hosts,
@@ -573,6 +569,7 @@ Basic command:
     --T  type of queuing system, "PBS", "SGE" are supported, default PBS
     --R  restart file, used after a crash of run
      -h  print this help
+</PRE>
 
 = Incremental clustering =
 It is easy to make incremental update with cd-hit /cd-hit-2d. For example:
