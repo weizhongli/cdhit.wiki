@@ -1,3 +1,4 @@
+== References ==
 Algorithms for CD-HIT were described in these papers.
 
 Feel free to skip this section and go to installation and users' guide
