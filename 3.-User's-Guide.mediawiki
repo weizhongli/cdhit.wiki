@@ -521,24 +521,23 @@ Implementation (see figure below)
 [[https://github.com/weizhongli/cdhit/blob/master/doc/Figure3.png]]
 
 Basic command and options:
-<PRE>
-cd-hit-para.pl -i nr90 -o nr60 -c 0.6 -n 4 --B hosts --S 64
---B hosts is a file with available hostnames
---S 64 is the number to split input db into, this number should be several times the number of hosts 
---P program, "cd-hit" or "cd-hit-est", default "cd-hit"
---B filename of list of hosts,
-    requred unless -Q or -L option is supplied
---L number of cpus on local computer, default 0
-    when you are not running it over a cluster, you can use
-    this option to divide a big clustering jobs into small
-    pieces, I suggest you just use "--L 1" unless you have
-    enough RAM for each cpu
---S Number of segments to split input DB into, default 64
---Q number of jobs to submit to queue queuing system, default 0
-    by default, the program use ssh mode to submit remote jobs
---T type of queuing system, "PBS", "SGE" are supported, default PBS
---R restart file, used after a crash of run
-</PRE>
+
+  cd-hit-para.pl -i nr90 -o nr60 -c 0.6 -n 4 --B hosts --S 64
+  --B hosts is a file with available hostnames
+  --S 64 is the number to split input db into, this number should be several times the number of hosts 
+  --P program, "cd-hit" or "cd-hit-est", default "cd-hit"
+  --B filename of list of hosts, 
+      required unless -Q or -L option is supplied 
+  --L number of cpus on local computer, default 0
+      when you are not running it over a cluster, you can use
+      this option to divide a big clustering jobs into small
+      pieces, I suggest you just use "--L 1" unless you have
+      enough RAM for each cpu
+  --S Number of segments to split input DB into, default 64 
+  --Q number of jobs to submit to queue queuing system, default 0
+      by default, the program use ssh mode to submit remote jobs
+  --T type of queuing system, "PBS", "SGE" are supported, default PBS
+  --R restart file, used after a crash of run
 
 = CD-HIT-2D-PARA =
 '''CD-HIT-2D-PARA is no longer supported, since the multi-threaded cd-hit become available.'''
@@ -552,23 +551,23 @@ fasta file of representative sequences and a text file of list of clusters.
 
 Basic command:
 <PRE>
-  cd-hit-para.pl -i nr -i2 swissprot -o swissprot_vs_nr -c 0.6 -n 4 --Q 20 -T "SGE" --S 2 --S2 20
-    --P  program, "cd-hit-2d" or "cd-hit-est-2d",
-         default "cd-hit-2d"
-    --B  filename of list of hosts,
-         requred unless -Q or -L option is supplied
-    --L  number of cpus on local computer, default 0
-         when you are not running it over a cluster, you can use
-         this option to divide a big clustering jobs into small
-         pieces, I suggest you just use "--L 1" unless you have
-         enough RAM for each cpu
-    --S  Number of segments to split 1st db into, default 2
-    --S2 Number of segments to split 2nd db into, default 8
-    --Q  number of jobs to submit to queue queuing system, default 0
-         by default, the program use ssh mode to submit remote jobs
-    --T  type of queuing system, "PBS", "SGE" are supported, default PBS
-    --R  restart file, used after a crash of run
-     -h  print this help
+cd-hit-para.pl -i nr -i2 swissprot -o swissprot_vs_nr -c 0.6 -n 4 --Q 20 -T "SGE" --S 2 --S2 20
+--P  program, "cd-hit-2d" or "cd-hit-est-2d",
+     default "cd-hit-2d"
+--B  filename of list of hosts,
+     requred unless -Q or -L option is supplied
+--L  number of cpus on local computer, default 0
+     when you are not running it over a cluster, you can use
+     this option to divide a big clustering jobs into small
+     pieces, I suggest you just use "--L 1" unless you have
+     enough RAM for each cpu
+--S  Number of segments to split 1st db into, default 2
+--S2 Number of segments to split 2nd db into, default 8
+--Q  number of jobs to submit to queue queuing system, default 0
+     by default, the program use ssh mode to submit remote jobs
+--T  type of queuing system, "PBS", "SGE" are supported, default PBS
+--R  restart file, used after a crash of run
+-h  print this help
 </PRE>
 
 = Incremental clustering =
