@@ -669,30 +669,22 @@ the read since it is not necessary.
 "-m" specifies whether the lengths of two reads should be exactly the same to be considered
 as duplicates.
 
-<PRE>
     -e        Maximum number/percent of mismatches allowed;
-</PRE>
 Maximum number/percent of mismatches can be specified to control the similarity between two reads
 for duplicate and chimeric detection. For duplicate detection, any two reads with number of mismatches
 no greater than the specified value are considered to be duplicates. For chimeric detection,
 this option control how similar a read should be to either of its parents.
 
-<PRE>
     -f        Filter out chimeric clusters (true/false, default false);
-</PRE>
 This option specifies whether or not to carry out an additional step to filter out chimeric clusters.
 
-<PRE>
     -s        Minimum length of common sequence shared between a chimeric read
               and each of its parents (default 30, minimum 20);
-</PRE>
 A read or cluster representative is considered as a potential chimeric only if it shares
 at least the number of bases specified by this option with either of its parents.
 This option is effective only if the option is set to true for filtering chimeric clusters.
 
-<PRE>
     -a        Abundance cutoff (default 1 without chimeric filtering, 2 with chimeric filtering);
-</PRE>
 Each read is associated with an abundance number, which is the number of duplicates for the read.
 cd-hit-dup always assumes the input contains duplicates and perform the duplicate detection step.
 If no duplicate is found, the input is assumed to have duplicates remove in advance, and then,
@@ -702,23 +694,19 @@ it interprets the number following "_abundance_" as the abundance number.
 The abundance cutoff is mainly used for chimeric filtering to skip chimeric checking on reads with
 abundance below this cutoff.
 
-<PRE>
     -b        Abundance ratio between a parent read and a chimeric read (default 1);
-</PRE>
 This option specifies the abundance ratio between a parent read and a chimeric read. 
 So for a read to be chimeric, either of its parents must have abundance at least as high as
 the ratio times the abundance of the chimeric read.
 
-<PRE>
     -p        Dissimilarity control for chimeric filtering (default 1);
-</PRE>
 Internally dissimilarity is measured by percent of mismatches with ungapped alignments.
 By default the percentage cutoff is set to 0.01 (one percent).
 This option specifies a multiplier to this percentage cutoff.
 A higher value will increase the dissimilarity thresholds in chimeric filtering.
 
 
-Output files
+'''Output files'''  <BR>
 cd-hit-dup will output three or four files. Two of them are the same as the output files of CD-HIT:
 one (named exactly the same as the file name specified by the "-o" option) is the cluster (or duplicate) representatives, the other is the clustering file (xxx.clstr) relating each duplicate
 to its representative. For paired end reads, another file by the "-o2" option is the cluster representatives for R2 reads. 
@@ -726,52 +714,41 @@ The last file (xxx2.clstr) contains the chimeric clusters.
 In this file, the description for each chimeric cluster contains cluster ids of its parent clusters
 from the clustering file xxx.clstr.
 
-'''Duplicate Detection'''  
+'''Duplicate Detection'''  <BR>
 Remove duplicates using default parameters:
-<PRE>
-cd-hit-dup -i input.fa -o output
-</PRE>
+  cd-hit-dup -i input.fa -o output
 By default, only reads that are identical are considered as duplicates.
 If "-m" is set to false, duplicates will be allowed to have different length,
 but the longer ones must have a prefix that is identical to the shorter ones.
 
-<PRE>
-cd-hit-dup -i input.fa -o output -u 50
-</PRE>
+  cd-hit-dup -i input.fa -o output -u 50
+
 This only compare the first 50 bases of all sequences, considering that in Illumina reads, sequence quality are better at the beginning of the reads.
 
 Remove duplicates with a few mismatches:
-<PRE>
-cd-hit-dup -i input.fa -o output -e 2
-cd-hit-dup -i input.fa -o output -e 0.01
-</PRE>
+  cd-hit-dup -i input.fa -o output -e 2
+  cd-hit-dup -i input.fa -o output -e 0.01
 The former will allow each duplicate read to have up to 2 mismatches when aligned to
 its representative; and the later will allow up to one percent mismatches.
 
 Remove duplicates from paired end reads:
-<PRE>
-cd-hit-dup -i pair-end1.fa -i2 pair-end2.fa -o output -o2 output-R2
-</PRE>
+ cd-hit-dup -i pair-end1.fa -i2 pair-end2.fa -o output -o2 output-R2
 Each read from "pair-end1.fa" and "pair-end2.fa" will be joint to form a single read to
 detect duplicates. If they all are of the same length, the full length of each ends will
 be used in forming the single read; otherwise, the default value of option "-u"
 will be used to determine how the single read is created.
 
-<PRE>
-cd-hit-dup -i pair-end1.fa -i2 pair-end2.fa -o output -o2 output-R2 -u 50
-</PRE>
+  cd-hit-dup -i pair-end1.fa -i2 pair-end2.fa -o output -o2 output-R2 -u 50
 This only consider the first 50 bases from both R1 and R2 reads.
 
 Remove duplicates from paired end reads with control on how the paired end are jointed:
-<PRE>
-cd-hit-dup -i pair-end1.fa -i2 pair-end2.fa -o output -o2 output-R2 -u 100
-</PRE>
+  cd-hit-dup -i pair-end1.fa -i2 pair-end2.fa -o output -o2 output-R2 -u 100
 With explicit "-u" options, any reads shorter than 100 will be padded with 'N's,
 and the longer ones will be cut down to 100 base long. 
 Then each pair of the 100 base long reads will be jointed to form a single 200 base long read.
 
 
-'''Chimeric Filtering'''   
+'''Chimeric Filtering'''   <BR>
 cd-hit-dup offers a very efficient way to detect chimeric reads. The basic idea is to find two parent
 reads whose cross-over is sufficient similar to the chimeric read, while each single parent is 
 sufficiently dissimilar to it. 
@@ -793,23 +770,18 @@ And the crossover between the two parents must share at most "p_bg" mismatches w
 chimeric read.
 
 Chimeric filtering with default parameters:
-<PRE>
-cd-hit-dup -i input.fa -o output -f true
-</PRE>
+  cd-hit-dup -i input.fa -o output -f true
 
 Chimeric filtering with specified similarity level:
-<PRE>
-cd-hit-dup -i input.fa -o output -f true -p 1.5
-</PRE>
+  cd-hit-dup -i input.fa -o output -f true -p 1.5
 
 Chimeric filtering with specified abundance difference:
-<PRE>
-cd-hit-dup -i input.fa -o output -f true -a 2
-</PRE>
+  cd-hit-dup -i input.fa -o output -f true -a 2
 which means each parent of a chimeric read must be a least as twice abundant as the chimeric read.
 
 Chimeric filtering will produce a cluster file named like "xxx2.clstr",
 in which each cluster entry is a chimeric read/cluster. For example,
+
 <PRE>
 ......
 >Cluster 4 chimeric_parent1=2,chimeric_parent2=8
@@ -820,6 +792,7 @@ in which each cluster entry is a chimeric read/cluster. For example,
 </PRE>
 here "Cluster 5" contains a chimeric read "FV9NWLF01B4TBX", whose parents are identified
 by cluster numbers "2" and "0" from the associated "xxx.clstr" file,
+
 <PRE>
 >Cluster 0
 0   252nt, >FV9NWLF01ANLX2_abundance_2239... *
