@@ -550,30 +550,29 @@ protein or DNA/RAN dataset in fasta format and the output are two files: a
 fasta file of representative sequences and a text file of list of clusters. 
 
 Basic command:
-<PRE>
-cd-hit-para.pl -i nr -i2 swissprot -o swissprot_vs_nr -c 0.6 -n 4 --Q 20 -T "SGE" --S 2 --S2 20
---P  program, "cd-hit-2d" or "cd-hit-est-2d",
-     default "cd-hit-2d"
---B  filename of list of hosts,
-     requred unless -Q or -L option is supplied
---L  number of cpus on local computer, default 0
-     when you are not running it over a cluster, you can use
-     this option to divide a big clustering jobs into small
-     pieces, I suggest you just use "--L 1" unless you have
-     enough RAM for each cpu
---S  Number of segments to split 1st db into, default 2
---S2 Number of segments to split 2nd db into, default 8
---Q  number of jobs to submit to queue queuing system, default 0
-     by default, the program use ssh mode to submit remote jobs
---T  type of queuing system, "PBS", "SGE" are supported, default PBS
---R  restart file, used after a crash of run
--h  print this help
-</PRE>
+
+  cd-hit-para.pl -i nr -i2 swissprot -o swissprot_vs_nr -c 0.6 -n 4 --Q 20 -T "SGE" --S 2 --S2 20
+  --P  program, "cd-hit-2d" or "cd-hit-est-2d",
+       default "cd-hit-2d"
+  --B  filename of list of hosts,
+       requred unless -Q or -L option is supplied
+  --L  number of cpus on local computer, default 0
+       when you are not running it over a cluster, you can use
+       this option to divide a big clustering jobs into small
+       pieces, I suggest you just use "--L 1" unless you have
+       enough RAM for each cpu
+  --S  Number of segments to split 1st db into, default 2
+  --S2 Number of segments to split 2nd db into, default 8
+  --Q  number of jobs to submit to queue queuing system, default 0
+       by default, the program use ssh mode to submit remote jobs
+  --T  type of queuing system, "PBS", "SGE" are supported, default PBS
+  --R  restart file, used after a crash of run
+  -h  print this help
 
 = Incremental clustering =
 It is easy to make incremental update with cd-hit /cd-hit-2d. For example:
-  nr is the nr database of last month
-  month is the new sequences of nr of this month
+* nr is the nr database of last month
+* month is the new sequences of nr of this month
 
 In last month, you ran:
   cd-hit -i nr -o nr90 -c 0.9 -n 5 -d 0 -M 16000 -T 16
@@ -599,7 +598,6 @@ There is a problem with one-step clustering. Two very similar sequences A and B 
 [[https://github.com/weizhongli/cdhit/blob/master/doc/Figure4.png]]
 
 Commands:
-<PRE>
   cd-hit -i nr -o nr80 -c 0.8 -n 5 -d 0 -M 16000 -T 16
     this generate nr80 and nr80.clstr
 
@@ -614,7 +612,6 @@ Commands:
   
   clstr_rev.pl nr80-60.clstr nr30.clstr > nr80-60-30.clstr
     nr30.clstr only lists sequences from nr60, script clstr_rev.pl add the original sequences into file nr80-60-30.clstr
-</PRE>
 
 
 = CD-HIT AuxTools =
@@ -629,14 +626,13 @@ A number of options are provided to tune how the duplicates are removed.
 Running the program without arguments should print out the list of available options,
 as the following:
 
-<PRE>
 Usage:
-cd-hit-dup -i input.fa -o output.fa [other options] (for single reads FASTQ)
-cd-hit-dup -i input.fq -o output.fq [other options] (for single reads FASTA)
-cd-hit-dup -i R1.fq -i2 R2.fq -o output-R1.fq -o2 output-R2.fq [other options] (for PE reads FASTQ)
-cd-hit-dup -i R1.fa -i2 R2.fa -o output-R1.fa -o2 output-R2.fa [other options] (for PE reads FASTA)
+  cd-hit-dup -i input.fa -o output.fa [other options] (for single reads FASTQ)
+  cd-hit-dup -i input.fq -o output.fq [other options] (for single reads FASTA)
+  cd-hit-dup -i R1.fq -i2 R2.fq -o output-R1.fq -o2 output-R2.fq [other options] (for PE reads FASTQ)
+  cd-hit-dup -i R1.fa -i2 R2.fa -o output-R1.fa -o2 output-R2.fa [other options] (for PE reads FASTA)
 
-Options:
+  Options:
     -i        Input file (FASTQ or FASTA);
     -i2       Second input file (FASTQ or FASTA);
     -o        Output file;
@@ -651,12 +647,10 @@ Options:
     -a        Abundance cutoff (default 1 without chimeric filtering, 2 with chimeric filtering);
     -b        Abundance ratio between a parent read and a chimeric read (default 1);
     -p        Dissimilarity control for chimeric filtering (default 1);
-</PRE>
+
 
 Option details 
-<PRE>
     -u        Length of prefix to be used in the analysis (default 0, for full/maximum length);
-</PRE>
 For pair-end inputs, the program will take part (whole or prefix) of the first end 
 and part (whole or prefix) of the second read,
 and join them together to form a single read to do the analysis.
@@ -671,9 +665,7 @@ It also allows the program to use only the prefix up to the specified length of 
 to do the analysis. In case that a read is shorter than this length, no 'N' is appended to
 the read since it is not necessary.
 
-<PRE>
     -m        Match length (true/false, default true);
-</PRE>
 "-m" specifies whether the lengths of two reads should be exactly the same to be considered
 as duplicates.
 
