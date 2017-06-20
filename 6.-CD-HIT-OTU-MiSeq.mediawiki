@@ -28,18 +28,15 @@ spliced PE sequences from the reference database to derive OTUs (Figure).
 * compile cd-hit-auxtools by "make"
 * CD-HIT-OTU-MiSeq scripts are inside a folder like cd-hit-v4.6.2-2015-0511/usecases/Miseq-16S
 
-2. Install Trimmomatic
-
+2. Install Trimmomatic  
 CD-HIT-OTU-MiSeq uses Trimmomatic for sequence quality control. It can be downloaded from [[http://www.usadellab.org/cms/?page=trimmomatic]] or [[https://github.com/timflutre/trimmomatic]]. We also have a copy at [[http://weizhongli-lab.org/download-data/cd-hit-otu-miseq/]].
 
-3. Modify NG-Omics-Miseq-16S.pl
-
+3. Modify NG-Omics-Miseq-16S.pl  
 Please edit usecases/Miseq-16S/NG-Omics-Miseq-16S.pl, in the top few lines:
   $CD_HIT_dir   = "PATH_to_cd-hit";
   $NGS_prog_trimmomatic = "PATH/trimmomatic-0.32.jar";  #### where you have installed Trimmomatic
 
-4. Download reference dataset
-
+4. Download reference dataset  
 Reference database can be downloaded from [[http://weizhongli-lab.org/download-data/cd-hit-otu-miseq/]].
 The reference database Greengene-13-5-99.fasta.gz was re-formatted from original Greengene database, 
 so that sequences with more specific annotations are at the beginning of the file. Please gunzip after
@@ -53,14 +50,12 @@ You may find gg_13_5_otus/taxonomy/99_otu_taxonomy.txt and gg_13_5_otus/rep_set/
 There is a script: usecases/Miseq-16S/greengene-ann1.pl, please run this script to re-format greengene:
     PATH_to_cd-hit/usecases/Miseq-16S/greengene-ann1.pl -i gg_13_5_otus/taxonomy/99_otu_taxonomy.txt -j gg_13_5_otus/rep_set/99_otus.fasta -o Greengene-13-5-99.fasta
 
-5. Download sample datasets
-
+5. Download sample datasets  
 Sample datasets can be downloaded from [[http://weizhongli-lab.org/download-data/cd-hit-otu-miseq/]].
 The Miseq-otu-example.tar.gz contains two Miseq 16S samples. You can download and unpack to test.
 
 = Usage of CD-HIT-OTU-MiSeq =
-1. Prepare fastq files and sample file
-
+1. Prepare fastq files and sample file  
 Most projects have multiple samples sequenced at the same variable regions. 
 After your samples are sequenced, your sequencing center should give you two paired ended fastq files 
 for each samples. Put them in a working directory in similar way as the testing datasets, 
@@ -75,8 +70,7 @@ So in the working directory, you should have files:
   sample_name_N/R1.fq
   sample_name_N/R2.fq
 
-2. Prepare sample file
-
+2. Prepare sample file  
 Next is to prepare a SAMPLE_file, a text file, in the working directory. The file should look like:
 
   sample_name_1 R1.fq R2.fq
@@ -84,8 +78,7 @@ Next is to prepare a SAMPLE_file, a text file, in the working directory. The fil
   ...
   sample_name_N R1.fq R2.fq
 
-3. Prepare reference database
-
+3. Prepare reference database  
 We implemented a tool that can splice out the target amplicon region (e.g. V3-V4) from a 
 full-length 16S rRNA reference sequence database, such as Greengene, RDP and Silva, 
 into PE sequences. If there are multiple samples in a project sequenced with the same 
@@ -102,8 +95,7 @@ Please run:
 This program will output spliced PE files gg_13_5-PE99.150-100-R1 and gg_13_5-PE99.150-100-R2.
 
 
-4. Run sequence QC and OTU clustering for each sample
-
+4. Run sequence QC and OTU clustering for each sample  
 In the working directory, run
 
     PATH_to_cd-hit-dir/usecases/NG-Omics-WF.pl -i PATH_to_cd-hit-dir/usecases/NG-Omics-Miseq-16S.pl -s SAMPLE_file -j otu -T otu:150:100:0.97:0.0001:PATH_to-gg_13_5-PE99.150-100-R1:PATH_to-gg_13_5-PE99.150-100-R2:75 -J write-sh
@@ -132,8 +124,7 @@ After the job finished, the OTU results will be in sample_name/otu folder, impor
     chimeric-small-clusters-list.txt: list of chimeric reads and low abundance reads not used
 
 
-5. Pool all samples together
-
+5. Pool all samples together  
 If you have multiple samples, you don't just want to stop here. It is important
 to pool all sample together and re-run OTU clustering so that all samples can be
 compared, run
@@ -143,8 +134,7 @@ compared, run
 This will pool sequences from all samples. We can handle hundred and more sample without problem. 
 
 
-6. Cluster pooled samples, run
- 
+6. Cluster pooled samples, run   
     PATH_to_cd-hit-dir/usecases/NG-Omics-WF.pl -i PATH_to_cd-hit-dir/usecases/NG-Omics-Miseq-16S.pl -S pooled -j otu-pooled -T otu:150:100:0.97:0.0001:PATH_to-gg_13_5-PE99.150-100-R1:PATH_to-gg_13_5-PE99.150-100-R2:75 -J write-sh
 
 This command will generate a script WF-sh/otu-pooled.pooled.sh, you can
