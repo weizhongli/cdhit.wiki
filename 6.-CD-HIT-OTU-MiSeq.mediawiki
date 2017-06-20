@@ -93,7 +93,6 @@ amplicon of same variable region, only one spliced reference database is needed.
 Please run:
 
     Path_to_cd-hit_dir/usecases/Miseq-16S/16S-ref-db-PE-splice.pl -i sample_name_1/R1.fq -j sample_name_2/R2.fq  -d Greengene-13-5-99.fasta -o gg_13_5-PE99.150-100 -p 150 -q 100 -c 0.99
-
     Where Greengene-13-5-99.fasta is our re-formatted Greengene sequence file. 
           -p 150 specify the effective clustering read length for R1 to be 150
           -q 100 specify the effective clustering read length for R2 to be 100
@@ -108,7 +107,6 @@ This program will output spliced PE files gg_13_5-PE99.150-100-R1 and gg_13_5-PE
 In the working directory, run
 
     PATH_to_cd-hit-dir/usecases/NG-Omics-WF.pl -i PATH_to_cd-hit-dir/usecases/NG-Omics-Miseq-16S.pl -s SAMPLE_file -j otu -T otu:150:100:0.97:0.0001:PATH_to-gg_13_5-PE99.150-100-R1:PATH_to-gg_13_5-PE99.150-100-R2:75 -J write-sh
-
     where: 150 and 100 are the effective length, 
            see next section for suggestions in choose effective clustering read length
            0.97 is the OTU clustering cutoff, 
@@ -151,7 +149,18 @@ This will pool sequences from all samples. We can handle hundred and more sample
 
 This command will generate a script WF-sh/otu-pooled.pooled.sh, you can
 run this sh script. When it is finished, OTUs will be in the pooled directory:
-    OTU.clstr: file list all clusters and sequences from all samples in CD-HIT format
-    OTU.txt: spread sheet list number of sequences in each OTU for each sample, it also show annotation for each OTU.
-    chimeric-small-clusters-list.txt: list of chimeric reads and low abundance reads not used
+* OTU.clstr: file list all clusters and sequences from all samples in CD-HIT format
+* OTU.txt: spread sheet list number of sequences in each OTU for each sample, it also show annotation for each OTU.
+* chimeric-small-clusters-list.txt: list of chimeric reads and low abundance reads not used
 
+= Choose effective clustering read length =
+The key of this method is to use the high quality portion of reads from both R1 and R2, so how 
+to choose effective clustering read length depends on the actual quality of the PE reads. In our
+paper five pairs of effective clustering read lengths (225, 175), (200, 150), (175, 125), 
+(150, 100) and (125, 75) were selected for samples sequenced at V34 or V45. 
+Two pairs of effective clustering read lengths (150, 100) and (125, 75) were used for 
+samples of V4 region. All these settings gave good results. 
+
+You can try some different settings and compare the resutls. Also, programs such as FASTQC 
+([[http://www.bioinformatics.babraham.ac.uk/projects/fastqc/]]) can be used to scan the raw reads 
+to help choose the effective clustering read length of R1 and R2.  
