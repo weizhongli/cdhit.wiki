@@ -6,10 +6,10 @@ Paired End (PE) reads need to be assembled first. However many reads can not be 
 assembled because the poor quality at the 3’ ends of both PE reads in the overlapping region.
 This causes that many sequences are discarded in the analysis. CD-HIT-OTU-MiSeq has unique
 features to cluster MiSeq 16S sequences. 
-  # The package can clustering PE reads without joining them into contigs. 
-  # Users can choose a high quality portion of the PE reads for analysis (e.g. first 200 / 150 bases from forward / reverse reads), according to base quality profile.
-  # We implemented a tool that can splice out the target region (e.g. V3-V4) from a full-length 16S reference database into the PE sequences. CD-HIT-OTU-MiSeq can cluster the spliced PE reference database together with samples, so we can derive Operational Tax-onomic Units (OTUs) and annotate these OTUs concurrently.
-  # Chimeric sequences are effectively identified through de novo approache. 
+* The package can clustering PE reads without joining them into contigs. 
+* Users can choose a high quality portion of the PE reads for analysis (e.g. first 200 / 150 bases from forward / reverse reads), according to base quality profile.
+* We implemented a tool that can splice out the target region (e.g. V3-V4) from a full-length 16S reference database into the PE sequences. CD-HIT-OTU-MiSeq can cluster the spliced PE reference database together with samples, so we can derive Operational Tax-onomic Units (OTUs) and annotate these OTUs concurrently.
+* Chimeric sequences are effectively identified through de novo approache. 
 
 The most important unique feature of CD-HIT-OTU-MiSeq is to only use high quality region at 
 the 5’ ends of R1 and R2 reads. For example, the effective clustering read length can be 200 bases 
@@ -20,13 +20,13 @@ spliced PE sequences from the reference database to derive OTUs (Figure).
 
 = Installation =
 1. Install CD-HIT package
-  * download current CD-HIT at [[https://github.com/weizhongli/cdhit/releases]], for example cd-hit-v4.6.2-2015-0511.tar.gz
-  * unpack the file with " tar xvf cd-hit-v4.6.2-2015-0511.tar.gz --gunzip"
-  * change dir by "cd cd-hit-v4.6.2-2015-0511"
-  * compile the programs by "make" with multi-threading (default), or by "make openmp=no" without multi-threading (on old systems without OpenMP)
-  * cd cd-hit-auxtools
-  * compile cd-hit-auxtools by "make"
-  * CD-HIT-OTU-MiSeq scripts are inside a folder like cd-hit-v4.6.2-2015-0511/usecases/Miseq-16S
+* download current CD-HIT at [[https://github.com/weizhongli/cdhit/releases]], for example cd-hit-v4.6.2-2015-0511.tar.gz
+* unpack the file with " tar xvf cd-hit-v4.6.2-2015-0511.tar.gz --gunzip"
+* change dir by "cd cd-hit-v4.6.2-2015-0511"
+* compile the programs by "make" with multi-threading (default), or by "make openmp=no" without multi-threading (on old systems without OpenMP)
+* cd cd-hit-auxtools
+* compile cd-hit-auxtools by "make"
+* CD-HIT-OTU-MiSeq scripts are inside a folder like cd-hit-v4.6.2-2015-0511/usecases/Miseq-16S
 
 2. Install Trimmomatic
 
