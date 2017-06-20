@@ -28,7 +28,7 @@ spliced PE sequences from the reference database to derive OTUs (Figure).
 * compile cd-hit-auxtools by "make"
 * CD-HIT-OTU-MiSeq scripts are inside a folder like cd-hit-v4.6.2-2015-0511/usecases/Miseq-16S
 
-2. Install Trimmomatic  
+2. Install Trimmomatic  <BR>
 CD-HIT-OTU-MiSeq uses Trimmomatic for sequence quality control. It can be downloaded from [[http://www.usadellab.org/cms/?page=trimmomatic]] or [[https://github.com/timflutre/trimmomatic]]. We also have a copy at [[http://weizhongli-lab.org/download-data/cd-hit-otu-miseq/]].
 
 3. Modify NG-Omics-Miseq-16S.pl  
