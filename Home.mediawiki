@@ -1,6 +1,7 @@
 Welcome to the CD-HIT Wiki - [[http://cd-hit.org]]
 
-Program developed by Weizhong Li's lab at UCSD [[http://weizhongli-lab.org]] and JCVI [[http://jcvi.org]], liwz@sdsc.edu.
+Program developed by Weizhong Li's lab at UCSD [[http://weizhongli-lab.org]] and JCVI [[http://jcvi.org]]<BR> 
+Contact: liwz@sdsc.edu.
 
 == Introduction ==
 CD-HIT is a widely used program for clustering biological sequences to reduce sequence redundancy and improve the performance of other sequence analyses. 
