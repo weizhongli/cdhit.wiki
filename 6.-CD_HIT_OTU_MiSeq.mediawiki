@@ -159,3 +159,6 @@ samples of V4 region. All these settings gave good results.
 You can try some different settings and compare the resutls. Also, programs such as FASTQC 
 ([[http://www.bioinformatics.babraham.ac.uk/projects/fastqc/]]) can be used to scan the raw reads 
 to help choose the effective clustering read length of R1 and R2.  
+
+= Reference =
+- Weizhong Li and Yuanyuan Chang. CD-HIT-OTU-MiSeq, an Improved Approach for Clustering and Analyzing Paired End MiSeq 16S rRNA Sequences. bioRXiv (2017) doi: https://doi.org/10.1101/153783. http://biorxiv.org/content/early/2017/06/22/153783
