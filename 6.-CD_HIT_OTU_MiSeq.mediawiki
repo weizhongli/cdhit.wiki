@@ -161,4 +161,4 @@ You can try some different settings and compare the resutls. Also, programs such
 to help choose the effective clustering read length of R1 and R2.  
 
 = Reference =
-- Weizhong Li and Yuanyuan Chang. CD-HIT-OTU-MiSeq, an Improved Approach for Clustering and Analyzing Paired End MiSeq 16S rRNA Sequences. bioRXiv (2017) doi: https://doi.org/10.1101/153783. http://biorxiv.org/content/early/2017/06/22/153783
+* Weizhong Li and Yuanyuan Chang. CD-HIT-OTU-MiSeq, an Improved Approach for Clustering and Analyzing Paired End MiSeq 16S rRNA Sequences. bioRXiv (2017) doi: https://doi.org/10.1101/153783. http://biorxiv.org/content/early/2017/06/22/153783
