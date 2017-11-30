@@ -52,6 +52,12 @@ You may find gg_13_5_otus/taxonomy/99_otu_taxonomy.txt and gg_13_5_otus/rep_set/
 There is a script: usecases/Miseq-16S/greengene-ann1.pl, please run this script to re-format greengene:
     PATH_to_cd-hit/usecases/Miseq-16S/greengene-ann1.pl -i gg_13_5_otus/taxonomy/99_otu_taxonomy.txt -j gg_13_5_otus/rep_set/99_otus.fasta -o Greengene-13-5-99.fasta
 
+Silva database can also be used, the re-formatted Silva database can also be found from 
+[[http://weizhongli-lab.org/download-data/cd-hit-otu-miseq/]]. Or you can download Silva from the source, e.g.
+https://www.arb-silva.de/fileadmin/silva_databases/release_128/Exports/SILVA_128_SSURef_Nr99_tax_silva.fasta.gz.
+Then run silva-ana1.pl on SILVA_128_SSURef_Nr99_tax_silva.fasta.
+    PATH_to_cd-hit/usecases/Miseq-16S/silva-ann1.pl -j SILVA_128_SSURef_Nr99_tax_silva.fasta -o SILVA_128_SSURef_processed.fasta
+
 
 5. Download sample datasets  <BR>
 Sample datasets can be downloaded from [[http://weizhongli-lab.org/download-data/cd-hit-otu-miseq/]].
