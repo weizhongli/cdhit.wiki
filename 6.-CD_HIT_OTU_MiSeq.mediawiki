@@ -109,7 +109,7 @@ This program will output spliced PE files gg_13_5-PE99.150-100-R1 and gg_13_5-PE
 4. Run sequence QC and OTU clustering for each sample  <BR>
 In the working directory, run
 
-    PATH_to_cd-hit-dir/usecases/Miseq-16S/NG-Omics-WF.pl -i PATH_to_cd-hit-dir/usecases/NG-Omics-Miseq-16S.pl -s SAMPLE_file -j otu -T otu:150:100:0.97:0.0001:PATH_to-gg_13_5-PE99.150-100-R1:PATH_to-gg_13_5-PE99.150-100-R2:75 -J write-sh
+    PATH_to_cd-hit-dir/usecases/Miseq-16S/NG-Omics-WF.pl -i PATH_to_cd-hit-dir/usecases/Miseq-16S/NG-Omics-Miseq-16S.pl -s SAMPLE_file -j otu -T otu:150:100:0.97:0.0001:PATH_to-gg_13_5-PE99.150-100-R1:PATH_to-gg_13_5-PE99.150-100-R2:75 -J write-sh
     where: 150 and 100 are the effective length, 
            see next section for suggestions in choose effective clustering read length
            0.97 is the OTU clustering cutoff, 
@@ -128,7 +128,7 @@ this tool. However, you can try to use NG-Omics-WF.pl to automatically run all y
 First edit NG-Omics-Miseq-16S.pl and modify cores_per_node around line #36 to match the 
 number of CPU cores of your computer, then run
 
-    nohup PATH_to_cd-hit-dir/usecases/Miseq-16S/NG-Omics-WF.pl -i PATH_to_cd-hit-dir/usecases/NG-Omics-Miseq-16S.pl -s SAMPLE_file -j otu -T otu:150:100:0.97:0.0001:PATH_to-gg_13_5-PE99.150-100-R1:PATH_to-gg_13_5-PE99.150-100-R2:75 &
+    nohup PATH_to_cd-hit-dir/usecases/Miseq-16S/NG-Omics-WF.pl -i PATH_to_cd-hit-dir/usecases/Miseq-16S/NG-Omics-Miseq-16S.pl -s SAMPLE_file -j otu -T otu:150:100:0.97:0.0001:PATH_to-gg_13_5-PE99.150-100-R1:PATH_to-gg_13_5-PE99.150-100-R2:75 &
 
 After the job finished, the OTU results will be in sample_name/otu folder, important files include
     OTU.clstr: file lists all clusters and sequences
@@ -146,7 +146,7 @@ This will pool sequences from all samples. We can handle hundred and more sample
 
 
 6. Cluster pooled samples, run   <BR>
-    PATH_to_cd-hit-dir/usecases/Miseq-16S/NG-Omics-WF.pl -i PATH_to_cd-hit-dir/usecases/NG-Omics-Miseq-16S.pl -S pooled -j otu-pooled -T otu:150:100:0.97:0.0001:PATH_to-gg_13_5-PE99.150-100-R1:PATH_to-gg_13_5-PE99.150-100-R2:75 -J write-sh
+    PATH_to_cd-hit-dir/usecases/Miseq-16S/NG-Omics-WF.pl -i PATH_to_cd-hit-dir/usecases/Miseq-16S/NG-Omics-Miseq-16S.pl -S pooled -j otu-pooled -T otu:150:100:0.97:0.0001:PATH_to-gg_13_5-PE99.150-100-R1:PATH_to-gg_13_5-PE99.150-100-R2:75 -J write-sh
 
 This command will generate a script WF-sh/otu-pooled.pooled.sh, you can
 run this sh script. When it is finished, OTUs will be in the pooled directory:
