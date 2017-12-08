@@ -38,6 +38,7 @@ Please edit usecases/Miseq-16S/NG-Omics-Miseq-16S.pl, in the top few lines:
   $NGS_prog_trimmomatic = "PATH/trimmomatic-0.32.jar";  #### where you have installed Trimmomatic
 
 For Python users, Modify NG-Omics-Miseq-16S.py <BR>
+Some scripts in the package are also available in Python. <BR>
 Please edit usecases/Miseq-16S/NG-Omics-Miseq-16S.py, in the top few lines:
   'CD_HIT_dir'           : 'PATH_to_cd-hit_directory',
   'NGS_prog_trimmomatic' : 'PATH_to_Trimmomatic/trimmomatic-0.32.jar',   #### where you have installed Trimmomatic
