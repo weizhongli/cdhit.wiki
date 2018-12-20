@@ -600,16 +600,12 @@ There is a problem with one-step clustering. Two very similar sequences A and B 
 Commands:
   cd-hit -i nr -o nr80 -c 0.8 -n 5 -d 0 -M 16000 -T 16
     this generate nr80 and nr80.clstr
-
   cd-hit -i nr80 -o nr60 -c 0.6 -n 4 -d 0 -M 16000 -T 16
-    this use nr80 to generate nr60 and nr60.clstr
-  
+    this use nr80 to generate nr60 and nr60.clstr  
   psi-cd-hit.pl -i nr60 -o nr30 -c 0.3
     this use nr60 to generate nr30 and nr30.clstr  
-  
   clstr_rev.pl nr80.clstr nr60.clstr > nr80-60.clstr
-    nr60.clstr only lists sequences from nr80, script clstr_rev.pl add the original sequences from nr but not in nr80 into the output file nr80-60.clstr
-  
+    nr60.clstr only lists sequences from nr80, script clstr_rev.pl add the original sequences from nr but not in nr80 into the output file nr80-60.clstr  
   clstr_rev.pl nr80-60.clstr nr30.clstr > nr80-60-30.clstr
     nr30.clstr only lists sequences from nr60, script clstr_rev.pl add the original sequences into file nr80-60-30.clstr
 
