@@ -172,9 +172,14 @@ paper five pairs of effective clustering read lengths (225, 175), (200, 150), (1
 Two pairs of effective clustering read lengths (150, 100) and (125, 75) were used for 
 samples of V4 region. All these settings gave good results. 
 
-You can try some different settings and compare the resutls. Also, programs such as FASTQC 
+You can try some different settings and compare the results. Also, programs such as FASTQC 
 ([[http://www.bioinformatics.babraham.ac.uk/projects/fastqc/]]) can be used to scan the raw reads 
 to help choose the effective clustering read length of R1 and R2.  
+
+= Web server =
+A web server where users can upload fastq files to run cd-hit-otu-miseq is currently available at http://weizhong-lab.ucsd.edu:8088/. This server maybe temporary. A video guide is available at
+https://www.youtube.com/embed/CKkYHCXBLaU.
+
 
 = Reference =
 * Weizhong Li and Yuanyuan Chang. CD-HIT-OTU-MiSeq, an Improved Approach for Clustering and Analyzing Paired End MiSeq 16S rRNA Sequences. bioRXiv (2017) doi: https://doi.org/10.1101/153783. http://biorxiv.org/content/early/2017/06/22/153783
