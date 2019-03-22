@@ -177,8 +177,7 @@ You can try some different settings and compare the results. Also, programs such
 to help choose the effective clustering read length of R1 and R2.  
 
 = Web server =
-A web server where users can upload fastq files to run cd-hit-otu-miseq is currently available at http://weizhong-lab.ucsd.edu:8088/. This server maybe temporary. A video guide is available at
-https://www.youtube.com/embed/CKkYHCXBLaU.
+A web server where users can upload fastq files to run cd-hit-otu-miseq is currently available at http://weizhong-lab.ucsd.edu:8088/. This server maybe temporary. A video guide is available at https://youtu.be/CKkYHCXBLaU.
 
 
 = Reference =
