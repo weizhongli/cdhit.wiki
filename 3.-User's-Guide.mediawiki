@@ -1005,7 +1005,7 @@ First, we use cd-hit to cluster the input down to 60% identity
   cd-hit -i db_90 -o db_60 -c 0.6 -n 4 -g 1 -G 0 -aS 0.8  -d 0 -p 1 -T 16 -M 0 > db_60.log
 
 Cluster on a single computer
-  ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec local -core 16
+  ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec local -para 8 -blp 4
   clstr_rev.pl db_90.clstr db_60.clstr > db90-60.clstr
   clstr_rev.pl db90-60.clstr db_30.clstr > db90-60-30.clstr
   Here, 
@@ -1013,25 +1013,26 @@ Cluster on a single computer
     -G 0 means global identity
     -aS 0.8 means that alignment must cover 80% of shorter (redundant) sequence
     -g 1, slow but accurate mode, allowing sequences to be grouped to its most similar cluster
-    -core 16, use 16 threads for blast search
+    -para 8, run 8 blast jobs
+    -blp 4, use 4 threads for each blast job
     -clstr_rev.pl will combined all the cd-hit runs, see Hierarchically clustering
 
 
 Cluster on a computer cluster (with qsub)
-  ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec qsub -host 8 -core 8 -shf qsub_sh_template
+  ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec qsub -host 8 -para 8 -blp 4 -shf qsub_sh_template
   clstr_rev.pl db_90.clstr db_60.clstr > db90-60.clstr
   clstr_rev.pl db90-60.clstr db_30.clstr > db90-60-30.clstr  
 
 Restart:
-  ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec local -core 16 -restart db_30.restart 
-  ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec qsub -host 8 -core 8 -shf qsub_sh_template -restart db_30.restart
+  ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec local -para 8 -blp 4 -restart db_30.restart 
+  ./psi-cd-hit.pl -i db_60 -o db_30 -c 0.3 -ce 1e-6 -aS 0.8 -G 0 -g 1 -exec qsub -host 8 -para 8 -blp 4 -shf qsub_sh_template -restart db_30.restart
 
 In case of program crash, it restart from where it stops without re-running blast searches.
 
 
 == Clustering very long DNA sequences ==
-  ./psi-cd-hit.pl -i db.fna -o db90.fna -c 0.9 -G 1 -g 1 -prog megablast -s "-F F -e 0.000001 -b 100000 -v 100000" -exec local -core 32
-  ./psi-cd-hit.pl -i db.fna -o db90.fna -c 0.9 -G 1 -g 1 -prog blastn -circle 1 -exec local -core 32
+  ./psi-cd-hit.pl -i db.fna -o db90.fna -c 0.9 -G 1 -g 1 -prog megablast -s "-F F -e 0.000001 -b 100000 -v 100000" -exec local -para 8 -blp 4
+  ./psi-cd-hit.pl -i db.fna -o db90.fna -c 0.9 -G 1 -g 1 -prog blastn -circle 1 -exec local -para 8 -blp 4
   Here,
     First example uses megablast
     Second example uses blastn
