@@ -884,7 +884,8 @@ Basic command:
   input/output:
     -i  in_dbname, required
     -o  out_dbname, required
-    -l  length_of_throw_away_sequences, default 10
+    -l  length_of_throw_away_sequences, default 10 
+
   thresholds:
     -c  clustering threshold (sequence identity), default 0.3
     -ce clustering threshold (blast expect), default -1, 
@@ -903,17 +904,18 @@ Basic command:
         seq2    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx          Short sequence
                    <<  length 1    >>        <<   len 2 >>               i.e. redundant
                 <<<<<<<<<<<< length of short sequence >>>>>>>>>>>>>>          sequence
+
                           total identical letters from all co-linear and non-overlapping HSPs
         Glogal identity = -------------------------------------------------------------------
                                         length of short sequence
         Local identity  = identity of the top high score HSP
         if you prefer to use -G 0, it is suggested that you also
         use -aS, -aL, such as -aS 0.8, to prevent very short matches.
-    -aL	alignment coverage for the longer sequence, default 0.0
+    -aL	alignment coverage for the longer sequence, default 0
  	if set to 0.9, the alignment must covers 90% of the sequence
-    -aS	alignment coverage for the shorter sequence, default 0.0
+    -aS	alignment coverage for the shorter sequence, default 0
  	if set to 0.9, the alignment must covers 90% of the sequence
-    -g  (1/0), default 0
+    -g  (1/0), default 1
         by cd-hit's default algorithm, a sequence is clustered to the first 
         cluster that meet the threshold (fast cluster). If set to 1, the program
         will cluster it into the most similar cluster that meet the threshold
@@ -930,49 +932,71 @@ Basic command:
                \\\\\\\\      /////////////         
                 \\\\\\\\    /////////////                
                   HSP 2 -> ////HSP 1 ///   <-HSP 2
-                          /////////////     \\\\\\\\
-                         /////////////       \\\\\\\\
+                          /////////////     \\\\\\\\ 
+                         /////////////       \\\\\\\\ 
         seq2           xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   genome / plasmid 2
                        |                             |
                        -----------circle--------------
+    -sl, length of very long sequences to be skipped, default 0, 
+        e.g. -sl 5000 means sequences longer than 5000 aa will be treated as singleton clusters
+             without clustering, to save time, especially when there is -aL option in place, very
+             long sequences will not be clustered anyway.
+        -sl 0 means no skipping
    program:
-     -prog (blastp, blastn, megablast, blastpgp), default blastp 
-     -p  profile search para, default
-           "-j 3 -F F -e 0.001 -b 500 -v 500"
-     -dprof database for building PSSM, default using input
-         you can also use another database that is more comprehensive like NR80
-     -s  blast search para, default
-           "-F F -e 0.000001 -b 100000 -v 100000"
+     -prog (blastp, blastn, megablast, psiblast), default blastp
+     -s  blast search para, default 
+         "-seg yes -evalue 0.000001 -max_target_seqs 100000"
      -bs (1/0) default 1
         pipe blast results from into parser instead of save in hard drive (save time)
+
    compute:
      -exec (qsub, local) default local
           this program writes a shell script to run blast, this script is
           either performed locally by sh or remotely by qsub
           with qsub, you can use PBS, SGE etc
-     -host number of hosts for qsub 
-     -core number of cpu cores per computer, default 1
+     -host number of qsub jobs, default 1
+     -para number of parallel blast job per qsub job (each blast can use multi cores), default 1
+           one qsub script can run multiple blast jobs
+     -blp  number of threads per blast job, default 1
+           number of threads per blast job (option -blp) X number of parallel blast job per qsub job (option -para)
+           should <= the number of cores in your computer
+           if your computer grid has 32 cores / node, do either of the followings
+           -para 4  -blp 8
+           -para 8  -blp 4 preferred
+           -para 16 -blp 2
+           -para 32 -blp 1
+     -bat number of sequences a blast job to process, 100
      -shf a filename for add local settings into the job shell script
           for example, when you run PBS jobs, you can add quene name etc in this
           file and this script will add them into the job shell script
-          e.g. your file may have followings 
-          \#PBS -v PATH
-          \#PBS -l walltime=8:00:00
-          \#PBS -q jobqueue
+  e.g. template file for PBS
+  #!/bin/sh
+  #PBS -v PATH
+  #PBS -l walltime=8:00:00
+  #PBS -q job_queue.q
+
+  e.g. template file for SGE or OGE
+  #!/bin/sh
+  #$ -v PATH
+  #$ -q job_queue.q 
+  #$ -V
+  #$ -pe orte 8
+
   job:
-    -rs steps of save restart file and clustering output, default 5000
+    -rs steps of save restart file and clustering output, default 20000
         everytime after process 5000 sequences, program write a 
         restart file and current clustering information
     -restart restart file, readin a restart file
         if program crash, stoped, termitated, you can restart it by
         add a option "-restart sth.restart"
-    -rf steps of re format blast database, default 200,000
+    -rf steps of re format blast database, default 50000
         if program clustered 200,000 seqs, it remove them from seq
         pool, and re format blast db to save time
     -J  job, job_file, exe specific jobs like parse blast outonly
-        DON'T use it, it is only used by this program itself
+        DO NOT use it, it is only used by this program itself
     -k (1/0) keep blast raw output file, default 0
-    -P path to executables
+
+    -P path to blast executables
 
 
 == Protein clustering ==
