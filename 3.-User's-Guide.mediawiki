@@ -587,13 +587,13 @@ This month, you can run incremental clustering
 This approach is much faster than running from scratch. It also preserves
 stable cluster structure. 
 
-= Hierarchically clustering =
+= Hierarchical clustering =
 With multiple-step, iterated runs of CD-HIT, you perform a clustering in a
 neighbor-joining method, which generates a hierarchical structure. The third step use psi-cd-hit, please see psi-cd-hit section for details. 
 
 This way is faster than one-step clustering. It can also be more accurate. 
 
-There is a problem with one-step clustering. Two very similar sequences A and B may be clustered into different clusters. For example, let the clustering threshold to be 60%, IAB (identity of AB) = 95%, IAC ≥ 60%, but IBC < 60%. If C was first selected a cluster representative, then A will be in cluster “C”, but “B” will not, resulting near identical AB to be in different clusters. Hierarchically clustering will reduce this problem.
+There is a problem with one-step clustering. Two very similar sequences A and B may be clustered into different clusters. For example, let the clustering threshold to be 60%, IAB (identity of AB) = 95%, IAC ≥ 60%, but IBC < 60%. If C was first selected a cluster representative, then A will be in cluster “C”, but “B” will not, resulting near identical AB to be in different clusters. Hierarchical clustering will reduce this problem.
     
 [[https://github.com/weizhongli/cdhit/blob/master/doc/Figure4.png]]
 
@@ -1015,7 +1015,7 @@ Cluster on a single computer
     -g 1, slow but accurate mode, allowing sequences to be grouped to its most similar cluster
     -para 8, run 8 blast jobs
     -blp 4, use 4 threads for each blast job
-    -clstr_rev.pl will combined all the cd-hit runs, see Hierarchically clustering
+    -clstr_rev.pl will combined all the cd-hit runs, see Hierarchical clustering
 
 
 Cluster on a computer cluster (with qsub)
