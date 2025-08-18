@@ -623,8 +623,8 @@ Running the program without arguments should print out the list of available opt
 as the following:
 
 Usage:
-  cd-hit-dup -i input.fa -o output.fa [other options] (for single reads FASTQ)
-  cd-hit-dup -i input.fq -o output.fq [other options] (for single reads FASTA)
+  cd-hit-dup -i input.fq -o output.fq [other options] (for single reads FASTQ)
+  cd-hit-dup -i input.fa -o output.fa [other options] (for single reads FASTA)
   cd-hit-dup -i R1.fq -i2 R2.fq -o output-R1.fq -o2 output-R2.fq [other options] (for PE reads FASTQ)
   cd-hit-dup -i R1.fa -i2 R2.fa -o output-R1.fa -o2 output-R2.fa [other options] (for PE reads FASTA)
 
